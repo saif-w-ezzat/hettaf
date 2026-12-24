@@ -1,5 +1,4 @@
 import React from 'react';
-import { Download, ArrowUpRight } from 'lucide-react';
 import AnimatedReveal from './AnimatedReveal';
 
 export default function AboutSection({ t, theme, lang }) {
@@ -79,19 +78,7 @@ export default function AboutSection({ t, theme, lang }) {
         </div>
 
         {/* Action Row */}
-        <AnimatedReveal direction="up" delay={250} className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-6 sm:pt-8 border-t border-gray-200/20">
-          <a
-            href="/brand/hettaf_profile.pdf"
-            download="Hettaf_Real_Estate_Profile.pdf"
-            className="flex items-center gap-2 text-xs sm:text-sm font-bold text-hettaf-camel hover:text-hettaf-sand transition-all group"
-          >
-            <div className="w-8 h-8 rounded-full bg-hettaf-camel/15 flex items-center justify-center transition-transform group-hover:scale-110">
-              <Download className="w-4 h-4 text-hettaf-camel" />
-            </div>
-            <span>{t.about.downloadBrochure}</span>
-            <ArrowUpRight className="w-3.5 h-3.5 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
-
+        <AnimatedReveal direction="up" delay={250} className="flex flex-col sm:flex-row items-start sm:items-center justify-end gap-4 pt-6 sm:pt-8 border-t border-gray-200/20">
           <span className="text-[11px] sm:text-xs text-gray-400">
             {lang === 'ar' ? 'سجل تجاري رقم: 1234567890 • الرياض، المملكة العربية السعودية' : 'Commercial Registration No: 1234567890 • Riyadh, KSA'}
           </span>
