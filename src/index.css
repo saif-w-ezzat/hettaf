@@ -10,12 +10,14 @@
   html, body {
     width: 100%;
     max-width: 100%;
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
     position: relative;
     scroll-behavior: smooth;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
 
   #root {
@@ -74,22 +76,13 @@
   }
 }
 
-/* Custom Scrollbar */
+/* Hide visible scrollbars (top ScrollProgress ribbon shows position) */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
 ::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #C4B095;
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #7D6F5D;
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 /* Clean No-Scrollbar utility */
@@ -149,5 +142,315 @@
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .gold-glow-hover:hover {
-  box-shadow: 0 10px 30px -10px rgba(196, 176, 149, 0.4);
+  box-shadow: 0 12px 34px -10px rgba(196, 176, 149, 0.45);
+}
+
+/* Modern Youthful Luxury Utilities */
+.text-gradient-gold {
+  background: linear-gradient(120deg, #F0E3CE 0%, #C4B095 48%, #B89569 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(196, 176, 149, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(196, 176, 149, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.glass-pill {
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* Warm Luxury Glassmorphism System (Apple Liquid Glass × Saudi Stone/Gold) */
+.glass-aurora-dark {
+  background:
+    radial-gradient(ellipse 60% 42% at 15% 18%, rgba(196, 176, 149, 0.28) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 38% at 85% 32%, rgba(184, 149, 105, 0.24) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 45% at 50% 78%, rgba(125, 111, 93, 0.26) 0%, transparent 68%),
+    radial-gradient(ellipse 40% 30% at 80% 88%, rgba(214, 197, 177, 0.18) 0%, transparent 60%);
+}
+
+/* Make main section backgrounds translucent so the warm aurora refracts through glass cards */
+main section:not(#hero) {
+  background-color: transparent !important;
+}
+
+/* Crisp Architectural Section Dividers in BOTH Light & Dark Modes */
+main section:not(#hero) + section {
+  border-top: 1px solid rgba(125, 111, 93, 0.24) !important;
+}
+.dark main section:not(#hero) + section {
+  border-top: 1px solid rgba(196, 176, 149, 0.16) !important;
+}
+
+/* Subtle Architectural Texture on Light Mode Aurora (removes flat washed-out look) */
+.glass-aurora-light {
+  background-image:
+    linear-gradient(to right, rgba(125, 111, 93, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(125, 111, 93, 0.05) 1px, transparent 1px),
+    radial-gradient(ellipse 60% 42% at 12% 20%, rgba(196, 176, 149, 0.42) 0%, transparent 65%),
+    radial-gradient(ellipse 52% 40% at 88% 30%, rgba(184, 149, 105, 0.30) 0%, transparent 65%),
+    radial-gradient(ellipse 58% 45% at 45% 75%, rgba(214, 197, 177, 0.44) 0%, transparent 68%),
+    radial-gradient(ellipse 42% 32% at 82% 88%, rgba(125, 111, 93, 0.22) 0%, transparent 60%);
+  background-size: 64px 64px, 64px 64px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+}
+
+/* Also ensure crisp hairline dividers inside Light Mode sections */
+html:not(.dark) .border-gray-200\/20,
+html:not(.dark) .border-gray-200\/10,
+html:not(.dark) .border-white\/10 {
+  border-color: rgba(125, 111, 93, 0.22) !important;
+}
+
+.glass-surface-dark {
+  position: relative;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 55%, rgba(196, 176, 149, 0.06) 100%);
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border: 1px solid rgba(255, 245, 228, 0.2);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 248, 235, 0.32),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 24px 60px -18px rgba(0, 0, 0, 0.62);
+}
+.glass-surface-dark:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 55%, rgba(196, 176, 149, 0.12) 100%);
+  border-color: rgba(214, 197, 177, 0.55);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 248, 235, 0.45),
+    0 30px 70px -16px rgba(196, 176, 149, 0.28);
+}
+
+.glass-surface-light {
+  position: relative;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.42) 100%);
+  backdrop-filter: blur(24px) saturate(155%);
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    0 0 0 1px rgba(125, 111, 93, 0.12),
+    0 22px 48px -18px rgba(68, 63, 53, 0.2);
+}
+.glass-surface-light:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.56) 100%);
+  border-color: rgba(196, 176, 149, 0.72);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    0 28px 58px -18px rgba(125, 111, 93, 0.28);
+}
+
+.glass-modal-dark {
+  background: linear-gradient(155deg, rgba(42, 39, 33, 0.78) 0%, rgba(18, 17, 14, 0.88) 100%);
+  backdrop-filter: blur(34px) saturate(170%);
+  -webkit-backdrop-filter: blur(34px) saturate(170%);
+  border: 1px solid rgba(255, 245, 228, 0.24);
+  box-shadow: inset 0 1.5px 0 rgba(255, 248, 235, 0.3), 0 36px 96px -20px rgba(0, 0, 0, 0.9);
+}
+.glass-modal-light {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(250, 248, 245, 0.72) 100%);
+  backdrop-filter: blur(30px) saturate(160%);
+  -webkit-backdrop-filter: blur(30px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 1), 0 32px 84px -20px rgba(20, 20, 18, 0.26);
+}
+
+/* Sleek modern range slider */
+input[type="range"].hettaf-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(196, 176, 149, 0.25);
+  outline: none;
+}
+input[type="range"].hettaf-slider:focus-visible {
+  box-shadow: 0 0 0 3px rgba(196, 176, 149, 0.55);
+}
+input[type="range"].hettaf-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #C4B095;
+  border: 3px solid #141412;
+  box-shadow: 0 0 0 2px rgba(196, 176, 149, 0.4), 0 4px 12px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+input[type="range"].hettaf-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 5px rgba(196, 176, 149, 0.28), 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+input[type="range"].hettaf-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #C4B095;
+  border: 3px solid #141412;
+  cursor: pointer;
+}
+
+/* Subtle float animation */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+.animate-float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
+
+/* Calm Eye-Comfort Entrance Choreography */
+@keyframes fade-up-soft {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+.animate-fade-up-soft {
+  opacity: 0;
+  animation: fade-up-soft 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.anim-delay-100 { animation-delay: 100ms; }
+.anim-delay-200 { animation-delay: 220ms; }
+.anim-delay-350 { animation-delay: 360ms; }
+.anim-delay-500 { animation-delay: 520ms; }
+
+/* Ultra-calm ambient gold aura breathing */
+@keyframes ambient-breathe {
+  0%, 100% { transform: scale(1) translate3d(0, 0, 0); opacity: 0.22; }
+  50% { transform: scale(1.12) translate3d(0, -14px, 0); opacity: 0.34; }
+}
+.animate-ambient-breathe {
+  animation: ambient-breathe 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Soft satin sheen glide on card hover */
+.card-shine {
+  position: relative;
+  overflow: hidden;
+}
+.card-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 245, 228, 0.14) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 15;
+}
+.card-shine:hover::after {
+  transform: translateX(120%);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up-soft,
+  .animate-ambient-breathe,
+  .animate-float-slow,
+  .animate-ken-burns {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .card-shine::after {
+    display: none;
+  }
+}
+
+/* Calm Theme Color Cross-Fade (No harsh ripple) */
+.theme-smooth-transition,
+.theme-smooth-transition section,
+.theme-smooth-transition header,
+.theme-smooth-transition footer,
+.theme-smooth-transition div,
+.theme-smooth-transition button,
+.theme-smooth-transition a {
+  transition-property: background-color, border-color, color;
+  transition-duration: 420ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Soft springy Sun / Moon icon swap */
+@keyframes theme-icon-pop {
+  0% { transform: rotate(-45deg) scale(0.75); opacity: 0.35; }
+  100% { transform: rotate(0deg) scale(1); opacity: 1; }
+}
+.animate-theme-icon {
+  animation: theme-icon-pop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Calm Language Cross-Fade (Matches theme transition) */
+.lang-switching-content {
+  opacity: 0.82;
+  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lang-normal-content {
+  opacity: 1;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Silky Youthful Open / Close Animations for Modals & Drawers */
+@keyframes modal-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes modal-backdrop-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes modal-panel-in {
+  0% { opacity: 0; transform: translate3d(0, 28px, 0) scale(0.89); filter: blur(4px); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0px); }
+}
+@keyframes modal-panel-out {
+  0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0px); }
+  100% { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.91); filter: blur(4px); }
+}
+@keyframes drawer-in {
+  from { opacity: 0; transform: translate3d(0, -14px, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes drawer-out {
+  from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  to { opacity: 0; transform: translate3d(0, -10px, 0) scale(0.985); }
+}
+
+.anim-backdrop-in { animation: modal-backdrop-in 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.anim-backdrop-out { animation: modal-backdrop-out 300ms cubic-bezier(0.4, 0, 1, 1) forwards; }
+.anim-panel-in { animation: modal-panel-in 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.anim-panel-out { animation: modal-panel-out 290ms cubic-bezier(0.4, 0, 1, 1) forwards; }
+.anim-drawer-in { animation: drawer-in 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.anim-drawer-out { animation: drawer-out 260ms cubic-bezier(0.4, 0, 1, 1) forwards; }
+
+/* Directional Smooth Gallery Photo Transitions inside ProjectModal */
+@keyframes gallery-slide-next {
+  0% { opacity: 0; transform: translate3d(28px, 0, 0) scale(1.04); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes gallery-slide-prev {
+  0% { opacity: 0; transform: translate3d(-28px, 0, 0) scale(1.04); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.anim-gallery-next {
+  animation: gallery-slide-next 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.anim-gallery-prev {
+  animation: gallery-slide-prev 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle tactile click press feedback on buttons */
+button:not(:disabled):active {
+  transform: scale(0.97);
 }

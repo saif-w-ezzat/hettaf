@@ -72,35 +72,46 @@ export default function StatsSection({ t, theme }) {
   ];
 
   return (
-    <section className={`w-full max-w-full overflow-hidden py-16 sm:py-24 border-y transition-colors duration-500 ${
+    <section className={`w-full max-w-full overflow-hidden py-14 sm:py-20 border-y transition-colors duration-500 relative arch-grid ${
       theme === 'dark' 
         ? 'bg-hettaf-obsidian border-hettaf-borderDark' 
         : 'bg-hettaf-alabaster border-hettaf-borderLight'
     }`}>
-      <div className="container-luxury">
+      {/* Soft warm glow orbs behind glassy Bento cards */}
+      <div className="pointer-events-none absolute -top-20 right-[10%] w-[380px] h-[260px] rounded-full blur-3xl bg-hettaf-camel/15 animate-ambient-breathe" aria-hidden="true" />
+      <div className="pointer-events-none absolute -bottom-24 left-[8%] w-[340px] h-[240px] rounded-full blur-3xl bg-hettaf-sand/15 animate-ambient-breathe" style={{ animationDelay: '3s' }} aria-hidden="true" />
+      <div className="container-luxury relative z-10">
         
         {/* Section Heading with subtle spacing */}
-        <AnimatedReveal direction="up" className="text-center mb-12 sm:mb-16">
-          <p className="text-[11px] sm:text-xs uppercase tracking-widest text-hettaf-taupe font-semibold mb-2">
+        <AnimatedReveal direction="up" className="text-center mb-12 sm:mb-14">
+          <span className={`inline-block px-3.5 py-1 rounded-full border text-[11px] sm:text-xs uppercase tracking-widest font-bold mb-3 ${
+            theme === 'dark'
+              ? 'bg-hettaf-camel/10 border-hettaf-camel/25 text-hettaf-camel'
+              : 'bg-hettaf-taupe/10 border-hettaf-taupe/25 text-hettaf-deepTaupe'
+          }`}>
             Hettaf In Numbers
-          </p>
-          <h2 className={`text-xl sm:text-2xl md:text-3xl font-medium tracking-tight ${
+          </span>
+          <h2 className={`text-xl sm:text-2xl md:text-4xl font-bold tracking-tight ${
             theme === 'dark' ? 'text-white' : 'text-hettaf-charcoal'
           }`}>
             {t.stats.heading}
           </h2>
         </AnimatedReveal>
 
-        {/* Clean Responsive 4-Grid with CountUp Animation */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-12">
+        {/* Clean Bento 4-Grid with CountUp Animation */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {statsList.map((stat, idx) => (
-            <AnimatedReveal key={idx} direction="up" delay={idx * 120}>
-              <AnimatedStatItem
-                rawValue={stat.value}
-                unit={stat.unit}
-                label={stat.label}
-                theme={theme}
-              />
+            <AnimatedReveal key={idx} direction="up" delay={idx * 100}>
+              <div className={`rounded-[1.5rem] sm:rounded-[1.75rem] p-2 sm:p-5 transition-all duration-500 hover:-translate-y-1.5 h-full flex items-center justify-center ${
+                theme === 'dark' ? 'glass-surface-dark' : 'glass-surface-light'
+              }`}>
+                <AnimatedStatItem
+                  rawValue={stat.value}
+                  unit={stat.unit}
+                  label={stat.label}
+                  theme={theme}
+                />
+              </div>
             </AnimatedReveal>
           ))}
         </div>

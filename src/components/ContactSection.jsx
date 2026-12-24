@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MapPin, CheckCircle2, ArrowUpRight, Loader2, Clock, Send, Building2 } from 'lucide-react';
+import { MapPin, CheckCircle2, ArrowUpRight, Loader2, Clock, Building2, ChevronDown } from 'lucide-react';
 import { authenticProjects } from '../data/translations';
 
 // The destination email is securely obfuscated so it NEVER appears in plain text in the client bundle
@@ -70,17 +70,20 @@ export default function ContactSection({ t, theme, lang }) {
   };
 
   return (
-    <section id="contact" className={`w-full max-w-full overflow-hidden py-20 sm:py-28 md:py-36 transition-colors duration-500 ${
+    <section id="contact" className={`relative w-full max-w-full overflow-hidden py-14 sm:py-20 md:py-24 transition-colors duration-500 ${
       theme === 'dark' ? 'bg-hettaf-charcoal text-white' : 'bg-white text-hettaf-charcoal'
     }`}>
-      <div className="container-luxury">
+      <div className="pointer-events-none absolute top-1/3 right-[6%] w-[460px] h-[340px] rounded-full blur-3xl bg-hettaf-camel/15 animate-ambient-breathe" aria-hidden="true" />
+      <div className="container-luxury relative z-10">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 sm:gap-16 items-start">
           
           {/* Left Column: Official Institutional Channels */}
           <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
             <div>
-              <span className="text-xs uppercase tracking-widest font-semibold text-hettaf-camel block mb-2 sm:mb-3">
+              <span className={`text-xs uppercase tracking-widest font-bold block mb-2 ${
+                theme === 'dark' ? 'text-hettaf-camel' : 'text-hettaf-deepTaupe'
+              }`}>
                 {t.contact.badge}
               </span>
               <h2 className="text-2xl sm:text-4xl md:text-5xl font-normal tracking-tight mb-4 sm:mb-6 leading-tight">
@@ -97,10 +100,8 @@ export default function ContactSection({ t, theme, lang }) {
                 
                 {/* Headquarters Location */}
                 <div
-                  className={`flex items-center gap-4 p-4 sm:p-5 rounded-2xl border transition-all ${
-                    theme === 'dark'
-                      ? 'bg-hettaf-surfaceDark border-hettaf-borderDark'
-                      : 'bg-hettaf-alabaster border-hettaf-borderLight'
+                  className={`flex items-center gap-4 p-4 sm:p-5 rounded-2xl transition-all duration-300 hover:-translate-y-0.5 ${
+                    theme === 'dark' ? 'glass-surface-dark' : 'glass-surface-light'
                   }`}
                 >
                   <div className="w-11 h-11 rounded-xl bg-hettaf-camel/20 text-hettaf-camel flex items-center justify-center shrink-0">
@@ -118,10 +119,8 @@ export default function ContactSection({ t, theme, lang }) {
 
                 {/* Official Working Hours */}
                 <div
-                  className={`flex items-center gap-4 p-4 sm:p-5 rounded-2xl border transition-all ${
-                    theme === 'dark'
-                      ? 'bg-hettaf-surfaceDark border-hettaf-borderDark'
-                      : 'bg-hettaf-alabaster border-hettaf-borderLight'
+                  className={`flex items-center gap-4 p-4 sm:p-5 rounded-2xl transition-all duration-300 hover:-translate-y-0.5 ${
+                    theme === 'dark' ? 'glass-surface-dark' : 'glass-surface-light'
                   }`}
                 >
                   <div className="w-11 h-11 rounded-xl bg-hettaf-camel/20 text-hettaf-camel flex items-center justify-center shrink-0">
@@ -139,10 +138,8 @@ export default function ContactSection({ t, theme, lang }) {
 
                 {/* VIP Gallery & Appointments */}
                 <div
-                  className={`flex items-center gap-4 p-4 sm:p-5 rounded-2xl border transition-all ${
-                    theme === 'dark'
-                      ? 'bg-hettaf-surfaceDark border-hettaf-borderDark'
-                      : 'bg-hettaf-alabaster border-hettaf-borderLight'
+                  className={`flex items-center gap-4 p-4 sm:p-5 rounded-2xl transition-all duration-300 hover:-translate-y-0.5 ${
+                    theme === 'dark' ? 'glass-surface-dark' : 'glass-surface-light'
                   }`}
                 >
                   <div className="w-11 h-11 rounded-xl bg-hettaf-camel/20 text-hettaf-camel flex items-center justify-center shrink-0">
@@ -176,10 +173,8 @@ export default function ContactSection({ t, theme, lang }) {
 
           {/* Right Column: Lead Form (No Phone, No WhatsApp) */}
           <div className="lg:col-span-7">
-            <div className={`p-6 sm:p-10 md:p-12 rounded-3xl border shadow-xl ${
-              theme === 'dark'
-                ? 'bg-hettaf-surfaceDark border-hettaf-borderDark'
-                : 'bg-hettaf-alabaster border-hettaf-borderLight'
+            <div className={`p-6 sm:p-10 md:p-12 rounded-[2rem] transition-all duration-500 ${
+              theme === 'dark' ? 'glass-surface-dark' : 'glass-surface-light'
             }`}>
               {submitted ? (
                 <div className="text-center py-10 sm:py-14 space-y-5 animate-fade-in">
@@ -245,43 +240,53 @@ export default function ContactSection({ t, theme, lang }) {
                   {/* Development & Inquiry Type Selectors */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-[11px] sm:text-xs uppercase tracking-wider font-semibold text-gray-400 mb-2">
+                      <label className={`block text-[11px] sm:text-xs uppercase tracking-wider font-semibold mb-2 ${
+                        theme === 'dark' ? 'text-gray-300' : 'text-hettaf-taupe'
+                      }`}>
                         {t.contact.projectLabel}
                       </label>
-                      <select
-                        value={formData.project}
-                        onChange={(e) => setFormData({ ...formData, project: e.target.value })}
-                        className={`w-full px-4 py-3 sm:py-3.5 rounded-xl border text-xs sm:text-sm font-semibold focus:outline-none cursor-pointer ${
-                          theme === 'dark'
-                            ? 'bg-hettaf-obsidian border-hettaf-borderDark text-white'
-                            : 'bg-white border-hettaf-borderLight text-hettaf-charcoal'
-                        }`}
-                      >
-                        {authenticProjects.map((p) => (
-                          <option key={p.id} value={p.id}>
-                            {lang === 'ar' ? p.titleAr : p.titleEn}
-                          </option>
-                        ))}
-                      </select>
+                      <div className="relative">
+                        <select
+                          value={formData.project}
+                          onChange={(e) => setFormData({ ...formData, project: e.target.value })}
+                          className={`w-full appearance-none ps-4 pe-10 py-3 sm:py-3.5 rounded-xl border text-xs sm:text-sm font-semibold focus:outline-none cursor-pointer transition-colors ${
+                            theme === 'dark'
+                              ? 'bg-hettaf-obsidian border-hettaf-borderDark text-white focus:border-hettaf-camel'
+                              : 'bg-white border-hettaf-taupe/25 text-hettaf-charcoal focus:border-hettaf-camel'
+                          }`}
+                        >
+                          {authenticProjects.map((p) => (
+                            <option key={p.id} value={p.id}>
+                              {lang === 'ar' ? p.titleAr : p.titleEn}
+                            </option>
+                          ))}
+                        </select>
+                        <ChevronDown className="w-4 h-4 text-hettaf-camel pointer-events-none absolute top-1/2 -translate-y-1/2 end-3.5" />
+                      </div>
                     </div>
 
                     <div>
-                      <label className="block text-[11px] sm:text-xs uppercase tracking-wider font-semibold text-gray-400 mb-2">
+                      <label className={`block text-[11px] sm:text-xs uppercase tracking-wider font-semibold mb-2 ${
+                        theme === 'dark' ? 'text-gray-300' : 'text-hettaf-taupe'
+                      }`}>
                         {t.contact.typeLabel}
                       </label>
-                      <select
-                        value={formData.type}
-                        onChange={(e) => setFormData({ ...formData, type: e.target.value })}
-                        className={`w-full px-4 py-3 sm:py-3.5 rounded-xl border text-xs sm:text-sm font-semibold focus:outline-none cursor-pointer ${
-                          theme === 'dark'
-                            ? 'bg-hettaf-obsidian border-hettaf-borderDark text-white'
-                            : 'bg-white border-hettaf-borderLight text-hettaf-charcoal'
-                        }`}
-                      >
-                        <option value="residential">{t.contact.typeOption1}</option>
-                        <option value="commercial">{t.contact.typeOption2}</option>
-                        <option value="viewing">{t.contact.typeOption3}</option>
-                      </select>
+                      <div className="relative">
+                        <select
+                          value={formData.type}
+                          onChange={(e) => setFormData({ ...formData, type: e.target.value })}
+                          className={`w-full appearance-none ps-4 pe-10 py-3 sm:py-3.5 rounded-xl border text-xs sm:text-sm font-semibold focus:outline-none cursor-pointer transition-colors ${
+                            theme === 'dark'
+                              ? 'bg-hettaf-obsidian border-hettaf-borderDark text-white focus:border-hettaf-camel'
+                              : 'bg-white border-hettaf-taupe/25 text-hettaf-charcoal focus:border-hettaf-camel'
+                          }`}
+                        >
+                          <option value="residential">{t.contact.typeOption1}</option>
+                          <option value="commercial">{t.contact.typeOption2}</option>
+                          <option value="viewing">{t.contact.typeOption3}</option>
+                        </select>
+                        <ChevronDown className="w-4 h-4 text-hettaf-camel pointer-events-none absolute top-1/2 -translate-y-1/2 end-3.5" />
+                      </div>
                     </div>
                   </div>
 

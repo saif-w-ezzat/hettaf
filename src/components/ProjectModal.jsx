@@ -1,353 +1,528 @@
-import React, { useState, useEffect } from 'react';
-import { X, MapPin, Check, ArrowUpRight, Compass, Layers, Download, CheckCircle2, FileText } from 'lucide-react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
+import {
+  X,
+  MapPin,
+  Check,
+  ArrowUpRight,
+  Compass,
+  Images,
+  Download,
+  BadgeCheck,
+  FileText,
+  ChevronLeft,
+  ChevronRight,
+  ShieldCheck,
+} from 'lucide-react';
 
 export default function ProjectModal({ project, onClose, t, theme, lang, onOpenContact }) {
   if (!project) return null;
 
-  const [activeTab, setActiveTab] = useState('3d'); // '3d' or 'blueprint'
-  const [selectedPlanIdx, setSelectedPlanIdx] = useState(0);
-  const [selectedImage, setSelectedImage] = useState(null);
-
-  useEffect(() => {
-    setSelectedImage(null);
-    setSelectedPlanIdx(0);
-    setActiveTab('3d');
-  }, [project?.id]);
-
+  const isAr = lang === 'ar';
+  const isDark = theme === 'dark';
+  const images = project.gallery && project.gallery.length > 0 ? project.gallery : [project.image];
   const plans = project.floorPlans || [];
+  const features = isAr ? project.featuresAr || [] : project.featuresEn || [];
+
+  const [activeTab, setActiveTab] = useState('gallery'); // 'gallery' | 'floors' | 'specs'
+  const [imgIdx, setImgIdx] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+  const [selectedPlanIdx, setSelectedPlanIdx] = useState(0);
+  const [isClosing, setIsClosing] = useState(false);
+
   const currentPlan = plans[selectedPlanIdx] || plans[0];
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-8 overflow-y-auto bg-black/85 backdrop-blur-md animate-fade-in">
-      <div className={`relative w-full max-w-4xl rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl my-auto max-h-[92vh] flex flex-col border ${
-        theme === 'dark' ? 'bg-hettaf-charcoal border-hettaf-borderDark text-white' : 'bg-white border-hettaf-borderLight text-hettaf-charcoal'
-      }`}>
-        
-        {/* Sticky Header */}
-        <div className={`flex items-center justify-between p-4 sm:p-6 border-b sticky top-0 z-20 ${
-          theme === 'dark' ? 'bg-hettaf-charcoal/95 border-hettaf-borderDark' : 'bg-white/95 border-hettaf-borderLight'
-        }`}>
-          <div>
-            <span className="text-[10px] sm:text-xs uppercase tracking-widest text-hettaf-camel font-semibold block mb-0.5">
-              {project.status === 'ready' ? t.projects.readyDelivery : t.projects.underConstruction}
-            </span>
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight">
-              {lang === 'ar' ? project.titleAr : project.titleEn}
+  const handleClose = useCallback(() => {
+    if (isClosing) return;
+    setIsClosing(true);
+    setTimeout(() => onClose(), 290);
+  }, [isClosing, onClose]);
+
+  const prevImage = useCallback(() => {
+    setImgIdx((i) => (i - 1 + images.length) % images.length);
+  }, [images.length]);
+
+  const nextImage = useCallback(() => {
+    setImgIdx((i) => (i + 1) % images.length);
+  }, [images.length]);
+
+  useEffect(() => {
+    setImgIdx(0);
+    setSelectedPlanIdx(0);
+    setActiveTab('gallery');
+    setIsClosing(false);
+  }, [project?.id]);
+
+  // Smooth auto-carousel every 3 seconds (pauses on hover)
+  useEffect(() => {
+    if (activeTab !== 'gallery' || isHovered || images.length <= 1 || isClosing) return;
+    const timer = setInterval(() => {
+      setImgIdx((i) => (i + 1) % images.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [activeTab, isHovered, images.length, isClosing]);
+
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = prev; };
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') handleClose();
+      if (activeTab === 'gallery' && images.length > 1) {
+        if (e.key === 'ArrowRight') isAr ? prevImage() : nextImage();
+        if (e.key === 'ArrowLeft') isAr ? nextImage() : prevImage();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [handleClose, activeTab, images.length, isAr, prevImage, nextImage]);
+
+  const priceDisplay = `${isAr ? project.priceAr : project.priceEn}${
+    project.isPriceNumeric !== false ? ` ${t.projects.sar}` : ''
+  }`;
+
+  const tabs = [
+    { id: 'gallery', label: isAr ? 'المعرض' : 'Gallery', icon: Images },
+    { id: 'floors', label: isAr ? 'توزيع الأدوار' : 'Floor Plan', icon: Compass },
+    { id: 'specs', label: isAr ? 'المواصفات والمستندات' : 'Specs & Docs', icon: ShieldCheck },
+  ];
+
+  // Quiet-luxury unified surface tokens (no jarring emerald/blue clashes)
+  const shellClass = isDark
+    ? 'bg-[#161512]/95 border border-[#C4B095]/25 text-[#F5F1EA] shadow-[0_40px_110px_-20px_rgba(0,0,0,0.92)]'
+    : 'bg-[#FAF8F4]/95 border border-[#7D6F5D]/20 text-[#1F1D18] shadow-[0_36px_90px_-22px_rgba(20,18,14,0.28)]';
+
+  const dividerClass = isDark ? 'border-white/[0.08]' : 'border-[#7D6F5D]/[0.14]';
+  const mutedText = isDark ? 'text-[#A8A094]' : 'text-[#6E665A]';
+  const subtleSurface = isDark ? 'bg-white/[0.035]' : 'bg-[#EFEAE0]/60';
+  const accentText = isDark ? 'text-[#D6C5B1]' : 'text-[#7D6F5D]';
+
+  return createPortal(
+    <div
+      onClick={handleClose}
+      className={`fixed inset-0 z-[120] flex items-center justify-center p-2.5 sm:p-5 bg-black/82 backdrop-blur-lg ${
+        isClosing ? 'anim-backdrop-out' : 'anim-backdrop-in'
+      }`}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-label={isAr ? project.titleAr : project.titleEn}
+        className={`relative w-full max-w-[920px] max-h-[91vh] rounded-[1.5rem] sm:rounded-[2rem] backdrop-blur-2xl overflow-hidden flex flex-col ${shellClass} ${
+          isClosing ? 'anim-panel-out' : 'anim-panel-in'
+        }`}
+      >
+        {/* Top Gold Hairline Accent */}
+        <div className="shrink-0 h-[2px] w-full bg-gradient-to-r from-transparent via-[#C4B095]/75 to-transparent" />
+
+        {/* Editorial Header */}
+        <div className={`shrink-0 px-6 sm:px-8 pt-5 pb-4 border-b ${dividerClass} flex items-center justify-between gap-4`}>
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1.5">
+              <span className={`text-[10px] sm:text-[11px] font-bold tracking-[0.14em] uppercase ${accentText}`}>
+                {project.status === 'ready' ? t.projects.readyDelivery : t.projects.underConstruction}
+              </span>
+              {project.certified && (
+                <>
+                  <span className={`text-xs ${isDark ? 'text-white/20' : 'text-black/20'}`}>•</span>
+                  <span className={`inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-semibold ${accentText}`}>
+                    <BadgeCheck className="w-3.5 h-3.5 text-[#C4B095]" />
+                    <span>{isAr ? 'شهادة إشغال رسمية' : 'Officially Certified'}</span>
+                  </span>
+                </>
+              )}
+            </div>
+
+            <h2 className="text-xl sm:text-2xl md:text-[1.75rem] font-extrabold tracking-tight leading-snug truncate">
+              {isAr ? project.titleAr : project.titleEn}
             </h2>
+
+            <div className={`flex items-center gap-1.5 text-xs mt-1 ${mutedText}`}>
+              <MapPin className="w-3.5 h-3.5 text-[#C4B095] shrink-0" />
+              <span>{isAr ? project.locationAr : project.locationEn}</span>
+            </div>
           </div>
 
           <button
-            onClick={onClose}
-            className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-colors shrink-0 ${
-              theme === 'dark' ? 'bg-white/10 hover:bg-white/20 text-white' : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
+            onClick={handleClose}
+            className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 hover:rotate-90 shrink-0 border ${
+              isDark
+                ? 'bg-white/[0.05] border-white/10 hover:border-[#C4B095]/50 text-[#F5F1EA]'
+                : 'bg-white border-[#7D6F5D]/20 hover:border-[#7D6F5D]/50 text-[#1F1D18]'
             }`}
             aria-label="Close modal"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Tab Switcher: 3D Renders vs 2D Architectural Blueprints */}
-        <div className={`flex border-b px-4 sm:px-6 pt-2 ${
-          theme === 'dark' ? 'bg-hettaf-surfaceDark/60 border-hettaf-borderDark' : 'bg-gray-50 border-gray-200'
-        }`}>
-          <button
-            onClick={() => setActiveTab('3d')}
-            className={`flex items-center gap-2 py-3 px-4 text-xs sm:text-sm font-semibold border-b-2 transition-all -mb-px ${
-              activeTab === '3d'
-                ? 'border-hettaf-camel text-hettaf-camel'
-                : 'border-transparent text-gray-400 hover:text-gray-200'
-            }`}
-          >
-            <Layers className="w-4 h-4" />
-            <span>{t.floorPlans?.tab3d || 'المشاهد والمعاينة 3D'}</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('blueprint')}
-            className={`flex items-center gap-2 py-3 px-4 text-xs sm:text-sm font-semibold border-b-2 transition-all -mb-px ${
-              activeTab === 'blueprint'
-                ? 'border-hettaf-camel text-hettaf-camel'
-                : 'border-transparent text-gray-400 hover:text-gray-200'
-            }`}
-          >
-            <Compass className="w-4 h-4" />
-            <span>{t.floorPlans?.tabBlueprint || 'المخططات المعمارية 2D'}</span>
-            <span className="text-[10px] bg-hettaf-camel/20 text-hettaf-camel px-1.5 py-0.5 rounded-full font-bold">
-              {plans.length}
-            </span>
-          </button>
+        {/* Clean Underline Tab Navigation (Ultra Editorial, Zero Clutter) */}
+        <div className={`shrink-0 px-6 sm:px-8 border-b ${dividerClass} flex items-center gap-6 sm:gap-8 overflow-x-auto no-scrollbar`}>
+          {tabs.map((tab) => {
+            const Icon = tab.icon;
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`relative flex items-center gap-2 py-3.5 text-xs sm:text-[13px] font-bold whitespace-nowrap transition-colors ${
+                  active
+                    ? isDark ? 'text-[#E3D3BC]' : 'text-[#1F1D18]'
+                    : `${mutedText} hover:text-[#C4B095]`
+                }`}
+              >
+                <Icon className={`w-3.5 h-3.5 ${active ? 'text-[#C4B095]' : ''}`} />
+                <span>{tab.label}</span>
+                {active && (
+                  <span className="absolute bottom-0 inset-x-0 h-[2px] rounded-full bg-gradient-to-r from-[#B89569] via-[#D6C5B1] to-[#B89569]" />
+                )}
+              </button>
+            );
+          })}
         </div>
 
-        {/* Scrollable Content */}
-        <div className="overflow-y-auto p-4 sm:p-8 space-y-6 sm:space-y-8 flex-1">
-          
-          {/* TAB 1: 3D Photo View */}
-          {activeTab === '3d' ? (
-            <div className="space-y-3">
-              <div className="relative aspect-[16/9] rounded-xl sm:rounded-2xl overflow-hidden bg-hettaf-obsidian shadow-md">
-                <img
-                  src={selectedImage || project.image}
-                  alt={lang === 'ar' ? project.titleAr : project.titleEn}
-                  className="w-full h-full object-cover transition-all duration-300"
-                  decoding="async"
-                />
+        {/* Airy Editorial Content Area */}
+        <div className="flex-1 overflow-y-auto px-5 sm:px-7 py-4 sm:py-5 space-y-4">
+          {/* TAB 1: CENTER-PEEK CAROUSEL (Active center + prev on right + next on left) */}
+          {activeTab === 'gallery' && (
+            <div className="space-y-4">
+              <div
+                onMouseEnter={() => setIsHovered(true)}
+                onMouseLeave={() => setIsHovered(false)}
+                className="relative h-[220px] sm:h-[280px] md:h-[320px] max-h-[42vh] w-full flex items-center justify-center overflow-hidden select-none"
+              >
+                {images.map((src, i) => {
+                  const total = images.length;
+                  let offset = i - imgIdx;
+                  // Shortest circular distance for infinite wrap-around peeking
+                  if (offset > total / 2) offset -= total;
+                  if (offset < -total / 2) offset += total;
+
+                  const isActive = offset === 0;
+                  const isPrev = offset === -1;
+                  const isNext = offset === 1;
+                  const isVisible = isActive || isPrev || isNext;
+
+                  if (!isVisible) return null;
+
+                  // In Arabic RTL: previous sits on the RIGHT (+X), next sits on the LEFT (-X)
+                  const dirSign = isAr ? -1 : 1;
+                  const translateX = offset * dirSign * 64; // %
+
+                  return (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => {
+                        if (isPrev) prevImage();
+                        else if (isNext) nextImage();
+                      }}
+                      aria-label={isActive ? `${isAr ? project.titleAr : project.titleEn} - ${i + 1}` : isPrev ? 'Previous photo' : 'Next photo'}
+                      className={`absolute w-[70%] sm:w-[66%] h-full rounded-2xl overflow-hidden transition-all duration-700 ease-out focus:outline-none ${
+                        isActive
+                          ? 'z-20 opacity-100 scale-100 border-2 border-[#C4B095]/80 shadow-[0_20px_50px_-14px_rgba(0,0,0,0.55)] cursor-default'
+                          : 'z-10 opacity-45 hover:opacity-75 scale-[0.83] border border-white/15 cursor-pointer shadow-lg'
+                      }`}
+                      style={{
+                        transform: `translate3d(${translateX}%, 0, 0) scale(${isActive ? 1 : 0.83})`,
+                        transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                      }}
+                    >
+                      <img
+                        src={src}
+                        alt=""
+                        aria-hidden="true"
+                        className="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-50 pointer-events-none"
+                      />
+                      <img
+                        src={src}
+                        alt={`${isAr ? project.titleAr : project.titleEn} - ${i + 1}`}
+                        className="relative z-10 w-full h-full object-cover"
+                      />
+                      {!isActive && (
+                        <div className="absolute inset-0 z-20 bg-black/25 pointer-events-none" />
+                      )}
+                    </button>
+                  );
+                })}
+
+                {/* Always-visible Left / Right Carousel Arrows */}
+                {images.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={prevImage}
+                      className="absolute top-1/2 -translate-y-1/2 start-1 sm:start-2 z-30 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/65 hover:bg-[#C4B095] text-white hover:text-[#141412] backdrop-blur-md border border-white/25 flex items-center justify-center transition-all shadow-lg"
+                      aria-label="Previous photo"
+                    >
+                      {isAr ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={nextImage}
+                      className="absolute top-1/2 -translate-y-1/2 end-1 sm:end-2 z-30 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/65 hover:bg-[#C4B095] text-white hover:text-[#141412] backdrop-blur-md border border-white/25 flex items-center justify-center transition-all shadow-lg"
+                      aria-label="Next photo"
+                    >
+                      {isAr ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+                    </button>
+                  </>
+                )}
               </div>
 
-              {/* Gallery Thumbnails */}
-              {project.gallery && project.gallery.length > 1 && (
-                <div className="flex items-center gap-2.5 overflow-x-auto pb-1">
-                  {project.gallery.map((img, gIdx) => (
-                    <button
-                      key={gIdx}
-                      onClick={() => setSelectedImage(img)}
-                      className={`relative w-24 h-16 rounded-lg overflow-hidden border-2 transition-all shrink-0 ${
-                        (selectedImage || project.image) === img
-                          ? 'border-hettaf-camel ring-2 ring-hettaf-camel/30 scale-105'
-                          : 'border-transparent opacity-65 hover:opacity-100'
-                      }`}
-                    >
-                      <img src={img} alt="" className="w-full h-full object-cover" />
-                    </button>
-                  ))}
+              {/* Clean Carousel Dots + Counter */}
+              {images.length > 1 && (
+                <div className="flex items-center justify-center gap-3">
+                  <div className="flex items-center gap-1.5">
+                    {images.map((_, i) => (
+                      <button
+                        key={i}
+                        type="button"
+                        onClick={() => setImgIdx(i)}
+                        aria-label={`Go to photo ${i + 1}`}
+                        className={`h-1.5 rounded-full transition-all duration-300 ${
+                          imgIdx === i
+                            ? 'w-7 bg-[#C4B095]'
+                            : isDark
+                              ? 'w-1.5 bg-white/25 hover:bg-white/50'
+                              : 'w-1.5 bg-[#7D6F5D]/30 hover:bg-[#7D6F5D]/60'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <span dir="ltr" className={`text-[11px] font-semibold tabular-nums ${mutedText}`}>
+                    {String(imgIdx + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}
+                  </span>
                 </div>
               )}
+
+              {/* Refined 3-Column Hairline Key Facts Bar */}
+              <div className={`grid grid-cols-1 sm:grid-cols-3 gap-3 py-3.5 border-y ${dividerClass}`}>
+                <div>
+                  <span className={`block text-[10px] uppercase tracking-wider mb-0.5 ${mutedText}`}>
+                    {t.projects.area}
+                  </span>
+                  <span className="text-xs sm:text-sm font-bold">{isAr ? project.areaAr : project.areaEn}</span>
+                </div>
+                <div className={`sm:border-x ${dividerClass} sm:px-4`}>
+                  <span className={`block text-[10px] uppercase tracking-wider mb-0.5 ${mutedText}`}>
+                    {t.projects.units}
+                  </span>
+                  <span className="text-xs sm:text-sm font-bold">{isAr ? project.unitsAr : project.unitsEn}</span>
+                </div>
+                <div className="sm:ps-2">
+                  <span className={`block text-[10px] uppercase tracking-wider mb-0.5 ${mutedText}`}>
+                    {t.projects.completion}
+                  </span>
+                  <span className="text-xs sm:text-sm font-extrabold text-[#C4B095] tabular-nums">
+                    {project.completionRate}% — {isAr ? 'مكتملة' : 'Completed'}
+                  </span>
+                </div>
+              </div>
+
+              {/* Clean Overview Copy */}
+              <p className={`text-xs sm:text-sm leading-relaxed font-light max-w-3xl ${
+                isDark ? 'text-[#DBD4C8]' : 'text-[#3F3A32]'
+              }`}>
+                {isAr ? project.descAr : project.descEn}
+              </p>
             </div>
-          ) : (
-            /* TAB 2: Architectural Blueprints & Floor Plans */
+          )}
+
+          {/* TAB 2: ARCHITECTURAL FLOOR BREAKDOWN */}
+          {activeTab === 'floors' && (
             <div className="space-y-6">
-              
-              {/* Level Selector Pills */}
+              {/* Minimal Pill Switcher */}
               <div className="flex flex-wrap gap-2">
                 {plans.map((p, idx) => (
                   <button
                     key={p.id || idx}
                     onClick={() => setSelectedPlanIdx(idx)}
-                    className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+                    className={`px-4 py-2 rounded-full text-xs font-bold transition-all border ${
                       selectedPlanIdx === idx
-                        ? 'bg-hettaf-camel text-hettaf-obsidian font-bold shadow-md'
-                        : theme === 'dark'
-                        ? 'bg-hettaf-surfaceDark border border-hettaf-borderDark text-gray-300 hover:border-hettaf-camel/50'
-                        : 'bg-hettaf-alabaster border border-hettaf-borderLight text-gray-700 hover:border-hettaf-camel/50'
+                        ? 'bg-[#C4B095] text-[#141412] border-[#C4B095]'
+                        : isDark
+                          ? `border-white/10 ${mutedText} hover:border-[#C4B095]/40 hover:text-white`
+                          : `border-[#7D6F5D]/20 ${mutedText} hover:border-[#7D6F5D]/50 hover:text-[#1F1D18]`
                     }`}
                   >
-                    <span>{lang === 'ar' ? p.nameAr : p.nameEn}</span>
-                    <span className="opacity-75 ms-1.5 text-[11px]">({lang === 'ar' ? p.areaAr : p.areaEn})</span>
+                    {isAr ? p.nameAr : p.nameEn}
                   </button>
                 ))}
               </div>
 
-              {/* Blueprint Display Canvas */}
+              {/* Architectural Ledger List (Clean Hairline Rows) */}
               {currentPlan && (
-                <div className="p-6 sm:p-8 rounded-2xl bg-[#0e141d] border border-blue-500/20 text-white relative overflow-hidden shadow-xl">
-                  {/* Blueprint Grid Lines Pattern */}
-                  <div 
-                    className="absolute inset-0 opacity-15 pointer-events-none"
-                    style={{
-                      backgroundImage: `linear-gradient(#38bdf8 1px, transparent 1px), linear-gradient(90deg, #38bdf8 1px, transparent 1px)`,
-                      backgroundSize: '24px 24px'
-                    }}
-                  />
-
-                  <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-blue-500/20 mb-6">
+                <div className={`rounded-2xl ${subtleSurface} p-6 sm:p-7 space-y-5`}>
+                  <div className={`flex flex-wrap items-end justify-between gap-2 pb-4 border-b ${dividerClass}`}>
                     <div>
-                      <div className="flex items-center gap-2 text-sky-400 text-xs font-semibold uppercase tracking-wider mb-1">
-                        <Compass className="w-4 h-4" />
-                        <span>{lang === 'ar' ? 'مخطط هندسي معتمد • كود البناء السعودي' : 'Approved Architectural Layout • SBC Code'}</span>
-                      </div>
-                      <h4 className="text-lg sm:text-xl font-bold tracking-tight">
-                        {lang === 'ar' ? currentPlan.nameAr : currentPlan.nameEn}
+                      <span className={`block text-[10px] font-bold uppercase tracking-[0.16em] text-[#C4B095] mb-1`}>
+                        {isAr ? 'التوزيع المعماري للدور' : 'Level Spatial Layout'}
+                      </span>
+                      <h4 className="text-lg sm:text-xl font-extrabold">
+                        {isAr ? currentPlan.nameAr : currentPlan.nameEn}
                       </h4>
                     </div>
-
-                    <div className="flex items-center gap-3">
-                      <div className="px-3.5 py-1.5 rounded-lg bg-sky-500/20 border border-sky-500/30 text-sky-300 text-xs font-bold">
-                        {lang === 'ar' ? 'المساحة الصافية' : 'Net Area'}: {lang === 'ar' ? currentPlan.areaAr : currentPlan.areaEn}
-                      </div>
-                      <a
-                        href={project.brochureUrl || '/brand/hettaf_profile.pdf'}
-                        download
-                        className="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition-all"
-                      >
-                        <Download className="w-3.5 h-3.5" />
-                        <span>PDF</span>
-                      </a>
-                    </div>
-                  </div>
-
-                  {/* Room Breakdown Grid */}
-                  <div className="relative z-10">
-                    <span className="block text-xs uppercase tracking-wider text-gray-400 font-semibold mb-3">
-                      {lang === 'ar' ? 'توزيع الفراغات والمساحات الداخلية' : 'Internal Spatial Zoning'}
+                    <span className={`text-xs font-semibold ${mutedText}`}>
+                      {isAr ? currentPlan.areaAr : currentPlan.areaEn}
                     </span>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {(lang === 'ar' ? currentPlan.spacesAr : currentPlan.spacesEn).map((sp, sIdx) => (
-                        <div
-                          key={sIdx}
-                          className="flex items-start gap-2.5 p-3 rounded-xl bg-white/5 border border-white/10 text-xs sm:text-sm font-light text-gray-200"
-                        >
-                          <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-                          <span>{sp}</span>
-                        </div>
-                      ))}
-                    </div>
                   </div>
 
+                  <div className={`divide-y ${isDark ? 'divide-white/[0.07]' : 'divide-[#7D6F5D]/[0.14]'}`}>
+                    {(isAr ? currentPlan.spacesAr : currentPlan.spacesEn).map((space, sIdx) => (
+                      <div key={sIdx} className="flex items-start gap-4 py-3.5 first:pt-1 last:pb-0">
+                        <span dir="ltr" className="text-xs font-extrabold tracking-widest text-[#C4B095] tabular-nums pt-0.5 shrink-0">
+                          {String(sIdx + 1).padStart(2, '0')}
+                        </span>
+                        <span className={`text-sm leading-relaxed ${isDark ? 'text-[#E8E2D7]' : 'text-[#2E2A23]'}`}>
+                          {space}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               )}
-
             </div>
           )}
 
-          {/* Official Occupancy Certificate Banner */}
-          {project.certificateUrl && (
-            <div className={`p-4 sm:p-5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
-              theme === 'dark'
-                ? 'bg-emerald-950/30 border-emerald-500/30 text-white'
-                : 'bg-emerald-50 border-emerald-200 text-gray-800'
-            }`}>
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
-                  <CheckCircle2 className="w-6 h-6" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs sm:text-sm font-bold text-emerald-500">
-                      {lang === 'ar' ? 'مشروع مكتمل ومعتمد رسمياً من أمانة منطقة الرياض' : 'Officially Certified by Riyadh Municipality'}
-                    </span>
-                  </div>
-                  <span className={`text-[11px] block mt-0.5 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
-                    {lang === 'ar' 
-                      ? `شهادة إشغال صادرة لشركة هتاف العقارية (رقم المعاملة: ${project.certificateNumber}) • بلدية العريجاء`
-                      : `Occupancy Certificate issued to Hettaf Real Estate (No: ${project.certificateNumber})`}
-                  </span>
+          {/* TAB 3: SPECIFICATIONS & OFFICIAL DOCUMENTS */}
+          {activeTab === 'specs' && (
+            <div className="space-y-8">
+              {/* Features List */}
+              <div>
+                <h3 className={`text-[11px] font-bold uppercase tracking-[0.15em] text-[#C4B095] mb-4`}>
+                  {isAr ? 'أبرز المواصفات والمزايا' : 'Key Specifications & Finishes'}
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-0">
+                  {features.map((feat, idx) => (
+                    <div
+                      key={idx}
+                      className={`flex items-center gap-3 py-3.5 border-b ${dividerClass}`}
+                    >
+                      <Check className="w-4 h-4 text-[#C4B095] shrink-0" />
+                      <span className={`text-sm ${isDark ? 'text-[#E8E2D7]' : 'text-[#2E2A23]'}`}>
+                        {feat}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </div>
 
+              {/* Official Downloads (Refined Unified Gold/Stone Palette) */}
+              <div>
+                <h3 className={`text-[11px] font-bold uppercase tracking-[0.15em] text-[#C4B095] mb-4`}>
+                  {isAr ? 'المستندات الرسمية' : 'Official Documents'}
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {project.brochureUrl && (
+                    <a
+                      href={project.brochureUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      download
+                      className={`group p-4 sm:p-5 rounded-2xl border flex items-center justify-between gap-3 transition-all duration-300 hover:-translate-y-0.5 ${
+                        isDark
+                          ? 'bg-white/[0.03] border-white/10 hover:border-[#C4B095]/50'
+                          : 'bg-white/80 border-[#7D6F5D]/20 hover:border-[#C4B095]'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3.5 min-w-0">
+                        <div className="w-10 h-10 rounded-xl bg-[#C4B095]/15 text-[#C4B095] flex items-center justify-center shrink-0">
+                          <FileText className="w-5 h-5" />
+                        </div>
+                        <div className="min-w-0">
+                          <span className="text-sm font-bold block truncate">
+                            {isAr ? 'بروشور الفيلا الرسمي' : 'Official Villa Brochure'}
+                          </span>
+                          <span className={`text-xs block ${mutedText}`}>
+                            PDF • {isAr ? project.titleAr : project.titleEn}
+                          </span>
+                        </div>
+                      </div>
+                      <Download className="w-4 h-4 text-[#C4B095] shrink-0 transition-transform group-hover:translate-y-0.5" />
+                    </a>
+                  )}
+
+                  {project.certificateUrl && (
+                    <a
+                      href={project.certificateUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      download
+                      className={`group p-4 sm:p-5 rounded-2xl border flex items-center justify-between gap-3 transition-all duration-300 hover:-translate-y-0.5 ${
+                        isDark
+                          ? 'bg-white/[0.03] border-white/10 hover:border-[#C4B095]/50'
+                          : 'bg-white/80 border-[#7D6F5D]/20 hover:border-[#C4B095]'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3.5 min-w-0">
+                        <div className="w-10 h-10 rounded-xl bg-[#C4B095]/15 text-[#C4B095] flex items-center justify-center shrink-0">
+                          <BadgeCheck className="w-5 h-5" />
+                        </div>
+                        <div className="min-w-0">
+                          <span className="text-sm font-bold block truncate">
+                            {isAr ? 'شهادة الإشغال الرسمية' : 'Occupancy Certificate'}
+                          </span>
+                          <span dir="ltr" className={`text-xs block tabular-nums ${mutedText}`}>
+                            #{project.certificateNumber}
+                          </span>
+                        </div>
+                      </div>
+                      <Download className="w-4 h-4 text-[#C4B095] shrink-0 transition-transform group-hover:translate-y-0.5" />
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Refined Sticky Footer */}
+        <div className={`shrink-0 px-6 sm:px-8 py-4 border-t ${dividerClass} ${subtleSurface} flex flex-col sm:flex-row sm:items-center justify-between gap-3`}>
+          <div className="flex items-baseline justify-between sm:block">
+            <span className={`text-[10px] uppercase tracking-[0.14em] block mb-0.5 ${mutedText}`}>
+              {t.projects.startingFrom}
+            </span>
+            <span className="text-lg sm:text-xl font-extrabold font-heading text-[#C4B095]">
+              {priceDisplay}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2.5 w-full sm:w-auto">
+            {project.brochureUrl && (
               <a
-                href={project.certificateUrl}
+                href={project.brochureUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 download
-                className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all shadow-md flex items-center justify-center gap-1.5 shrink-0"
+                className={`px-4 py-3 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 border transition-all whitespace-nowrap ${
+                  isDark
+                    ? 'bg-transparent hover:bg-white/5 border-white/15 text-[#F5F1EA]'
+                    : 'bg-white hover:bg-[#EFEAE0] border-[#7D6F5D]/25 text-[#1F1D18]'
+                }`}
               >
-                <Download className="w-3.5 h-3.5" />
-                <span>{lang === 'ar' ? 'عرض الشهادة الرسمية PDF' : 'View Certificate PDF'}</span>
+                <Download className="w-3.5 h-3.5 text-[#C4B095]" />
+                <span>PDF</span>
               </a>
-            </div>
-          )}
+            )}
 
-          {/* Location & Pricing */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-gray-200/20">
-            <div className="flex items-center gap-2 text-xs sm:text-sm text-hettaf-taupe font-semibold">
-              <MapPin className="w-4 h-4 shrink-0" />
-              <span>{lang === 'ar' ? project.locationAr : project.locationEn}</span>
-            </div>
-
-            <div>
-              <span className="text-[11px] text-gray-400 block mb-0.5">{t.projects.startingFrom}:</span>
-              <span className="text-xl sm:text-2xl font-bold font-heading text-hettaf-camel">
-                {lang === 'ar' ? project.priceAr : project.priceEn}
-                {project.isPriceNumeric !== false ? ` ${t.projects.sar}` : ''}
-              </span>
-            </div>
-          </div>
-
-          {/* Description */}
-          <div>
-            <h3 className="text-[11px] sm:text-xs uppercase tracking-wider font-semibold text-gray-400 mb-2">
-              {lang === 'ar' ? 'نبذة عن المشروع' : 'Project Overview'}
-            </h3>
-            <p className={`text-sm sm:text-base font-light leading-relaxed ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
-              {lang === 'ar' ? project.descAr : project.descEn}
-            </p>
-          </div>
-
-          {/* Specs Bar */}
-          <div className={`grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl border ${
-            theme === 'dark' ? 'bg-hettaf-surfaceDark border-hettaf-borderDark' : 'bg-hettaf-alabaster border-hettaf-borderLight'
-          }`}>
-            <div>
-              <span className="block text-[10px] sm:text-[11px] uppercase tracking-wider text-gray-400 font-semibold mb-1">
-                {t.projects.area}
-              </span>
-              <span className="text-xs sm:text-sm font-bold">
-                {lang === 'ar' ? project.areaAr : project.areaEn}
-              </span>
-            </div>
-
-            <div>
-              <span className="block text-[10px] sm:text-[11px] uppercase tracking-wider text-gray-400 font-semibold mb-1">
-                {t.projects.units}
-              </span>
-              <span className="text-xs sm:text-sm font-bold">
-                {lang === 'ar' ? project.unitsAr : project.unitsEn}
-              </span>
-            </div>
-
-            <div className="col-span-2 sm:col-span-1">
-              <span className="block text-[10px] sm:text-[11px] uppercase tracking-wider text-gray-400 font-semibold mb-1">
-                {t.projects.completion}
-              </span>
-              <span className="text-xs sm:text-sm font-bold text-emerald-500">
-                {project.completionRate}%
-              </span>
-            </div>
-          </div>
-
-          {/* Features List */}
-          <div>
-            <h3 className="text-[11px] sm:text-xs uppercase tracking-wider font-semibold text-gray-400 mb-3">
-              {lang === 'ar' ? 'أبرز المواصفات والضمانات' : 'Key Specifications & Warranties'}
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
-              {(lang === 'ar' ? project.featuresAr : project.featuresEn).map((feat, idx) => (
-                <div key={idx} className="flex items-center gap-2.5 text-xs sm:text-sm font-light">
-                  <div className="w-4 h-4 rounded-full bg-hettaf-camel/20 text-hettaf-camel flex items-center justify-center shrink-0">
-                    <Check className="w-2.5 h-2.5" />
-                  </div>
-                  <span>{feat}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-        </div>
-
-        {/* Modal Actions */}
-        <div className={`p-4 sm:p-6 border-t flex flex-col sm:flex-row items-center justify-between gap-3 ${
-          theme === 'dark' ? 'bg-hettaf-surfaceDark border-hettaf-borderDark' : 'bg-gray-50 border-hettaf-borderLight'
-        }`}>
-          {project.brochureUrl ? (
-            <a
-              href={project.brochureUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              download
-              className={`w-full sm:w-auto px-6 py-3.5 rounded-full text-xs font-bold flex items-center justify-center gap-2 border transition-all ${
-                theme === 'dark'
-                  ? 'bg-white/5 hover:bg-white/10 border-white/20 text-white'
-                  : 'bg-white hover:bg-gray-100 border-gray-300 text-hettaf-charcoal'
-              }`}
+            <button
+              onClick={() => {
+                handleClose();
+                setTimeout(onOpenContact, 240);
+              }}
+              className="flex-1 sm:flex-none bg-gradient-to-r from-[#C4B095] to-[#D6C5B1] hover:brightness-105 text-[#141412] font-extrabold text-xs px-7 py-3 rounded-full transition-all shadow-md flex items-center justify-center gap-2 group whitespace-nowrap"
             >
-              <FileText className="w-4 h-4 text-hettaf-camel" />
-              <span>{t.projects.downloadBrochure || (lang === 'ar' ? 'تحميل البروشور الرسمي PDF' : 'Download Official Brochure PDF')}</span>
-            </a>
-          ) : <div />}
-
-          <button
-            onClick={() => {
-              onClose();
-              onOpenContact();
-            }}
-            className="w-full sm:w-auto bg-hettaf-camel hover:bg-hettaf-sand text-hettaf-obsidian font-bold text-xs uppercase tracking-wider px-8 py-3.5 rounded-full transition-all shadow-md flex items-center justify-center gap-2 group"
-          >
-            <span>{t.nav.requestConsultation}</span>
-            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </button>
+              <span>{t.nav.requestConsultation}</span>
+              <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </button>
+          </div>
         </div>
-
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

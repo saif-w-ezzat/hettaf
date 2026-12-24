@@ -1,56 +1,67 @@
 import React from 'react';
+import { Compass, Eye } from 'lucide-react';
 import AnimatedReveal from './AnimatedReveal';
 
 export default function AboutSection({ t, theme, lang }) {
+  const isDark = theme === 'dark';
+
   return (
-    <section id="about" className={`w-full max-w-full overflow-hidden py-20 sm:py-28 md:py-36 transition-colors duration-500 ${
-      theme === 'dark' ? 'bg-hettaf-charcoal text-white' : 'bg-white text-hettaf-charcoal'
+    <section id="about" className={`relative w-full max-w-full overflow-hidden py-14 sm:py-20 md:py-24 transition-colors duration-500 ${
+      isDark ? 'text-white' : 'text-hettaf-charcoal'
     }`}>
-      <div className="container-luxury">
+      <div className="pointer-events-none absolute -top-20 left-[12%] w-[420px] h-[280px] rounded-full blur-3xl bg-hettaf-camel/15 animate-ambient-breathe" aria-hidden="true" />
+      <div className="container-luxury relative z-10">
         
         {/* Label */}
-        <AnimatedReveal direction="up" className="mb-4 sm:mb-6">
-          <span className="text-xs uppercase tracking-widest font-semibold text-hettaf-camel inline-block">
+        <AnimatedReveal direction="up" className="mb-3 sm:mb-4">
+          <span className={`text-xs uppercase tracking-widest font-bold inline-block ${
+            isDark ? 'text-hettaf-camel' : 'text-hettaf-deepTaupe'
+          }`}>
             {t.about.badge}
           </span>
         </AnimatedReveal>
 
         {/* Two-Column Responsive Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 mb-16 sm:mb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-14 mb-10 sm:mb-14">
           <AnimatedReveal direction="up" className="lg:col-span-7">
-            <h2 className="text-2xl sm:text-4xl md:text-5xl font-normal tracking-tight leading-[1.25] sm:leading-tight">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-[1.25] sm:leading-tight">
               {t.about.title}
             </h2>
           </AnimatedReveal>
-          <AnimatedReveal direction="up" delay={150} className="lg:col-span-5 flex flex-col justify-between space-y-4 sm:space-y-6">
-            <p className={`text-sm sm:text-base md:text-lg leading-relaxed font-light ${
-              theme === 'dark' ? 'text-gray-300' : 'text-gray-600'
+          <AnimatedReveal direction="up" delay={120} className="lg:col-span-5 flex flex-col justify-center space-y-4">
+            <p className={`text-sm sm:text-base leading-relaxed font-normal ${
+              isDark ? 'text-gray-200' : 'text-[#3F3A32]'
             }`}>
               {t.about.description1}
             </p>
             <p className={`text-xs sm:text-sm leading-relaxed font-light ${
-              theme === 'dark' ? 'text-gray-400' : 'text-gray-500'
+              isDark ? 'text-gray-400' : 'text-[#5C554A]'
             }`}>
               {t.about.description2}
             </p>
           </AnimatedReveal>
         </div>
 
-        {/* Mission and Vision Architectural Cards with generous padding */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-14 sm:mb-20">
+        {/* Equal-Height Mission and Vision Glass Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7 items-stretch mb-8 sm:mb-10">
           
           {/* Mission Card */}
-          <AnimatedReveal direction="up" delay={200}>
-            <div className={`p-6 sm:p-10 md:p-12 rounded-3xl border transition-all duration-500 hover:-translate-y-1 ${
-              theme === 'dark'
-                ? 'bg-hettaf-surfaceDark border-hettaf-borderDark hover:border-hettaf-camel/40 hover:shadow-2xl'
-                : 'bg-hettaf-alabaster border-hettaf-borderLight hover:border-hettaf-taupe/40 hover:shadow-xl'
+          <AnimatedReveal direction="up" delay={150} className="h-full">
+            <div className={`p-7 sm:p-9 md:p-10 rounded-[2rem] h-full flex flex-col justify-start transition-all duration-500 hover:-translate-y-1.5 relative overflow-hidden ${
+              isDark ? 'glass-surface-dark' : 'glass-surface-light'
             }`}>
-              <span className="text-xs uppercase tracking-widest font-semibold text-hettaf-taupe block mb-4">
-                {t.about.missionTitle}
-              </span>
-              <p className={`text-base sm:text-lg md:text-xl font-light leading-relaxed sm:leading-loose ${
-                theme === 'dark' ? 'text-gray-200' : 'text-hettaf-charcoal'
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 rounded-xl bg-hettaf-camel/20 text-hettaf-camel flex items-center justify-center shrink-0">
+                  <Compass className="w-5 h-5" />
+                </div>
+                <span className={`text-xs sm:text-sm uppercase tracking-widest font-bold ${
+                  isDark ? 'text-hettaf-camel' : 'text-hettaf-deepTaupe'
+                }`}>
+                  {t.about.missionTitle}
+                </span>
+              </div>
+              <p className={`text-base sm:text-lg font-normal leading-relaxed sm:leading-loose ${
+                isDark ? 'text-gray-100' : 'text-hettaf-charcoal'
               }`}>
                 {t.about.missionText}
               </p>
@@ -58,17 +69,22 @@ export default function AboutSection({ t, theme, lang }) {
           </AnimatedReveal>
 
           {/* Vision Card */}
-          <AnimatedReveal direction="up" delay={300}>
-            <div className={`p-6 sm:p-10 md:p-12 rounded-3xl border transition-all duration-500 hover:-translate-y-1 ${
-              theme === 'dark'
-                ? 'bg-hettaf-surfaceDark border-hettaf-borderDark hover:border-hettaf-camel/40 hover:shadow-2xl'
-                : 'bg-hettaf-alabaster border-hettaf-borderLight hover:border-hettaf-taupe/40 hover:shadow-xl'
+          <AnimatedReveal direction="up" delay={230} className="h-full">
+            <div className={`p-7 sm:p-9 md:p-10 rounded-[2rem] h-full flex flex-col justify-start transition-all duration-500 hover:-translate-y-1.5 relative overflow-hidden ${
+              isDark ? 'glass-surface-dark' : 'glass-surface-light'
             }`}>
-              <span className="text-xs uppercase tracking-widest font-semibold text-hettaf-camel block mb-4">
-                {t.about.visionTitle}
-              </span>
-              <p className={`text-base sm:text-lg md:text-xl font-light leading-relaxed sm:leading-loose ${
-                theme === 'dark' ? 'text-gray-200' : 'text-hettaf-charcoal'
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 rounded-xl bg-hettaf-camel/20 text-hettaf-camel flex items-center justify-center shrink-0">
+                  <Eye className="w-5 h-5" />
+                </div>
+                <span className={`text-xs sm:text-sm uppercase tracking-widest font-bold ${
+                  isDark ? 'text-hettaf-camel' : 'text-hettaf-deepTaupe'
+                }`}>
+                  {t.about.visionTitle}
+                </span>
+              </div>
+              <p className={`text-base sm:text-lg font-normal leading-relaxed sm:leading-loose ${
+                isDark ? 'text-gray-100' : 'text-hettaf-charcoal'
               }`}>
                 {t.about.visionText}
               </p>
@@ -77,9 +93,13 @@ export default function AboutSection({ t, theme, lang }) {
 
         </div>
 
-        {/* Action Row */}
-        <AnimatedReveal direction="up" delay={250} className="flex flex-col sm:flex-row items-start sm:items-center justify-end gap-4 pt-6 sm:pt-8 border-t border-gray-200/20">
-          <span className="text-[11px] sm:text-xs text-gray-400">
+        {/* Clean Centered Legal Bar */}
+        <AnimatedReveal direction="up" delay={200} className={`flex items-center justify-center pt-6 border-t ${
+          isDark ? 'border-white/10' : 'border-hettaf-taupe/20'
+        }`}>
+          <span className={`text-[11px] sm:text-xs font-medium tracking-wide ${
+            isDark ? 'text-gray-400' : 'text-[#5C554A]'
+          }`}>
             {lang === 'ar' ? 'سجل تجاري رقم: 1234567890 • الرياض، المملكة العربية السعودية' : 'Commercial Registration No: 1234567890 • Riyadh, KSA'}
           </span>
         </AnimatedReveal>

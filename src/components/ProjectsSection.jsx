@@ -12,51 +12,64 @@ export default function ProjectsSection({ t, theme, lang, onSelectProject }) {
   });
 
   return (
-    <section id="projects" className={`py-20 sm:py-28 md:py-36 transition-colors duration-500 ${
-      theme === 'dark' ? 'bg-hettaf-obsidian text-white' : 'bg-hettaf-alabaster text-hettaf-charcoal'
+    <section id="projects" className={`relative overflow-hidden py-14 sm:py-20 md:py-24 transition-colors duration-500 ${
+      theme === 'dark' ? 'text-white' : 'text-hettaf-charcoal'
     }`}>
-      <div className="container-luxury">
+      {/* Calm breathing ambient glow */}
+      <div
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[320px] rounded-full blur-3xl bg-hettaf-camel/15 animate-ambient-breathe"
+        aria-hidden="true"
+      />
+      <div className="container-luxury relative z-10">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-12 gap-5">
           <AnimatedReveal direction="up" className="max-w-2xl">
-            <span className="text-xs uppercase tracking-widest font-semibold text-hettaf-camel block mb-2 sm:mb-3">
+            <span className={`text-xs uppercase tracking-widest font-bold block mb-2 ${
+              theme === 'dark' ? 'text-hettaf-camel' : 'text-hettaf-deepTaupe'
+            }`}>
               {t.projects.badge}
             </span>
-            <h2 className="text-2xl sm:text-4xl md:text-5xl font-normal tracking-tight leading-tight">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-tight">
               {t.projects.title}
             </h2>
           </AnimatedReveal>
 
-          <AnimatedReveal direction="up" delay={150} className={`text-xs sm:text-sm max-w-md font-light leading-relaxed ${
-            theme === 'dark' ? 'text-hettaf-mutedDark' : 'text-hettaf-mutedLight'
+          <AnimatedReveal direction="up" delay={120} className={`text-xs sm:text-sm max-w-md font-normal leading-relaxed ${
+            theme === 'dark' ? 'text-hettaf-mutedDark' : 'text-[#5C554A]'
           }`}>
             <p>{t.projects.subtitle}</p>
           </AnimatedReveal>
         </div>
 
-        {/* Filter Tabs with clean horizontal mobile scrolling */}
-        <AnimatedReveal direction="up" delay={100} className="flex items-center gap-2.5 overflow-x-auto pb-4 mb-10 sm:mb-14 no-scrollbar w-full max-w-full">
-          {[
-            { id: 'all', label: t.projects.tabAll },
-            { id: 'villa-1', label: t.projects.tabVilla1 },
-            { id: 'villa-2', label: t.projects.tabVilla2 },
-            { id: 'villa-3', label: t.projects.tabVilla3 },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setFilter(tab.id)}
-              className={`px-5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-300 ${
-                filter === tab.id
-                  ? 'bg-hettaf-camel text-hettaf-obsidian shadow-sm font-bold scale-[1.03]'
-                  : theme === 'dark'
-                    ? 'bg-hettaf-surfaceDark text-gray-300 hover:text-white border border-hettaf-borderDark hover:scale-[1.02]'
-                    : 'bg-white text-gray-600 hover:text-hettaf-charcoal border border-hettaf-borderLight hover:scale-[1.02]'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+        {/* Segmented Glass Filter Track */}
+        <AnimatedReveal direction="up" delay={100} className="mb-10 sm:mb-14">
+          <div className={`inline-flex items-center gap-1.5 overflow-x-auto p-1.5 rounded-full border max-w-full no-scrollbar glass-pill ${
+            theme === 'dark'
+              ? 'bg-hettaf-charcoal/80 border-white/10'
+              : 'bg-hettaf-cream/80 border-hettaf-borderLight'
+          }`}>
+            {[
+              { id: 'all', label: t.projects.tabAll },
+              { id: 'villa-1', label: t.projects.tabVilla1 },
+              { id: 'villa-2', label: t.projects.tabVilla2 },
+              { id: 'villa-3', label: t.projects.tabVilla3 },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setFilter(tab.id)}
+                className={`px-5 sm:px-6 py-2.5 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-300 ${
+                  filter === tab.id
+                    ? 'bg-gradient-to-r from-hettaf-camel to-hettaf-sand text-hettaf-obsidian shadow-md scale-[1.02]'
+                    : theme === 'dark'
+                      ? 'text-gray-300 hover:text-white hover:bg-white/10'
+                      : 'text-gray-600 hover:text-hettaf-charcoal hover:bg-white'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
         </AnimatedReveal>
 
         {/* 3-Column Balanced Luxury Project Grid */}
@@ -65,14 +78,12 @@ export default function ProjectsSection({ t, theme, lang, onSelectProject }) {
             <AnimatedReveal key={project.id} direction="up" delay={idx * 120} className="h-full">
               <div
                 onClick={() => onSelectProject(project)}
-                className={`group cursor-pointer rounded-3xl overflow-hidden border transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl flex flex-col justify-between h-full ${
-                  theme === 'dark'
-                    ? 'bg-hettaf-surfaceDark border-hettaf-borderDark hover:border-hettaf-camel/40'
-                    : 'bg-white border-hettaf-borderLight hover:border-hettaf-taupe/40'
+                className={`group card-shine cursor-pointer rounded-[2rem] overflow-hidden transition-all duration-500 hover:-translate-y-2 flex flex-col justify-between h-full ${
+                  theme === 'dark' ? 'glass-surface-dark' : 'glass-surface-light'
                 }`}
               >
-                {/* Grand Architectural Image */}
-                <div className="relative aspect-[16/10] overflow-hidden bg-hettaf-obsidian shrink-0">
+                {/* Grand Architectural Exterior Facade Image */}
+                <div className="relative aspect-[4/3] overflow-hidden bg-hettaf-obsidian shrink-0">
                   <picture>
                     {project.mobileImage && (
                       <source media="(max-width: 640px)" srcSet={project.mobileImage} type="image/webp" />
@@ -130,22 +141,24 @@ export default function ProjectsSection({ t, theme, lang, onSelectProject }) {
                   </div>
 
                   {/* Clean Specs Row */}
-                  <div className="pt-5 border-t border-gray-200/20 flex items-center justify-between text-xs mt-auto">
-                    <div>
+                  <div className={`pt-5 border-t flex items-center justify-between text-xs mt-auto gap-3 ${
+                    theme === 'dark' ? 'border-white/10' : 'border-gray-200/70'
+                  }`}>
+                    <div className="min-w-0">
                       <span className="text-[10px] sm:text-[11px] uppercase tracking-wider text-gray-400 block mb-0.5 font-medium">
                         {t.projects.startingFrom}
                       </span>
-                      <span className="text-base sm:text-lg font-bold font-heading text-hettaf-camel">
+                      <span className="text-base sm:text-lg font-extrabold font-heading text-hettaf-camel">
                         {lang === 'ar' ? project.priceAr : project.priceEn}
                         {project.isPriceNumeric !== false ? ` ${t.projects.sar}` : ''}
                       </span>
                     </div>
 
-                    <div className="text-left rtl:text-right">
+                    <div className="text-left rtl:text-right min-w-0">
                       <span className="text-[10px] sm:text-[11px] uppercase tracking-wider text-gray-400 block mb-0.5 font-medium">
                         {t.projects.units}
                       </span>
-                      <span className="text-xs sm:text-sm font-semibold">
+                      <span className="text-xs font-semibold truncate block">
                         {lang === 'ar' ? project.unitsAr : project.unitsEn}
                       </span>
                     </div>

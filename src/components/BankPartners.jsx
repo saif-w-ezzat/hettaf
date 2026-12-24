@@ -42,16 +42,19 @@ export default function BankPartners({ t, theme, lang }) {
   ];
 
   return (
-    <section id="partners" className={`w-full max-w-full overflow-hidden py-20 sm:py-28 transition-colors duration-500 border-t ${
+    <section id="partners" className={`relative w-full max-w-full overflow-hidden py-14 sm:py-20 md:py-24 transition-colors duration-500 border-t ${
       theme === 'dark' 
         ? 'bg-hettaf-obsidian border-hettaf-borderDark/40 text-white' 
         : 'bg-hettaf-alabaster border-hettaf-borderLight/60 text-hettaf-charcoal'
     }`}>
-      <div className="container-luxury">
+      <div className="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 w-[560px] h-[300px] rounded-full blur-3xl bg-hettaf-camel/15 animate-ambient-breathe" aria-hidden="true" />
+      <div className="container-luxury relative z-10">
         
         {/* Section Header */}
-        <AnimatedReveal direction="up" className="text-center max-w-3xl mx-auto mb-14 sm:mb-16 px-2">
-          <span className="text-xs uppercase tracking-widest font-semibold text-hettaf-camel block mb-2 sm:mb-3">
+        <AnimatedReveal direction="up" className="text-center max-w-3xl mx-auto mb-10 sm:mb-12 px-2">
+          <span className={`text-xs uppercase tracking-widest font-bold block mb-2 ${
+            theme === 'dark' ? 'text-hettaf-camel' : 'text-hettaf-deepTaupe'
+          }`}>
             {t.partners.badge}
           </span>
           <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4 leading-tight">
@@ -65,15 +68,13 @@ export default function BankPartners({ t, theme, lang }) {
         </AnimatedReveal>
 
         {/* 4 Guarantees Pillars */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-16 sm:mb-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-10 sm:mb-12 items-stretch">
           {guarantees.map((item, idx) => {
             const Icon = item.icon;
             return (
               <AnimatedReveal key={idx} direction="up" delay={idx * 100}>
-                <div className={`p-6 sm:p-7 rounded-2xl border transition-all duration-300 hover:-translate-y-1 ${
-                  theme === 'dark'
-                    ? 'bg-hettaf-charcoal/60 border-hettaf-borderDark hover:border-hettaf-camel/40'
-                    : 'bg-white border-hettaf-borderLight hover:border-hettaf-camel/40 hover:shadow-lg'
+                <div className={`p-6 sm:p-7 rounded-[1.75rem] transition-all duration-300 hover:-translate-y-1.5 h-full ${
+                  theme === 'dark' ? 'glass-surface-dark' : 'glass-surface-light'
                 }`}>
                   <div className="w-12 h-12 rounded-xl bg-hettaf-camel/15 text-hettaf-camel flex items-center justify-center mb-4">
                     <Icon className="w-6 h-6" />
@@ -94,10 +95,8 @@ export default function BankPartners({ t, theme, lang }) {
 
         {/* Bank & Regulatory Ecosystem Strip */}
         <AnimatedReveal direction="up" delay={200}>
-          <div className={`p-6 sm:p-10 rounded-3xl border ${
-            theme === 'dark'
-              ? 'bg-gradient-to-br from-hettaf-charcoal/80 to-hettaf-surfaceDark/60 border-hettaf-borderDark'
-              : 'bg-white border-hettaf-borderLight shadow-sm'
+          <div className={`p-6 sm:p-10 rounded-[2rem] transition-all duration-500 ${
+            theme === 'dark' ? 'glass-surface-dark' : 'glass-surface-light'
           }`}>
             
             {/* Top: Accredited Saudi Banks */}

@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { translations, authenticProjects } from './data/translations';
 import Navbar from './components/Navbar';
+import ScrollProgress from './components/ScrollProgress';
 import Hero from './components/Hero';
 import StatsSection from './components/StatsSection';
 import BankPartners from './components/BankPartners';
@@ -17,8 +18,37 @@ export default function App() {
   const [lang, setLang] = useState(() => localStorage.getItem('hettaf_lang') || 'ar');
   const [theme, setTheme] = useState(() => localStorage.getItem('hettaf_theme') || 'dark');
   const [selectedProject, setSelectedProject] = useState(null);
+  const [isLangSwitching, setIsLangSwitching] = useState(false);
+  const [isThemeGliding, setIsThemeGliding] = useState(false);
+  const langTimerRef = useRef(null);
+  const themeTimerRef = useRef(null);
 
   const t = translations[lang] || translations.ar;
+
+  const toggleTheme = useCallback(() => {
+    if (themeTimerRef.current) clearTimeout(themeTimerRef.current);
+    setIsThemeGliding(true);
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    themeTimerRef.current = setTimeout(() => {
+      setIsThemeGliding(false);
+    }, 480);
+  }, []);
+
+  const toggleLang = useCallback((nextLang) => {
+    const target = nextLang || (lang === 'ar' ? 'en' : 'ar');
+    if (target === lang) return;
+
+    if (langTimerRef.current) clearTimeout(langTimerRef.current);
+    setIsLangSwitching(true);
+
+    setTimeout(() => {
+      setLang(target);
+    }, 150);
+
+    langTimerRef.current = setTimeout(() => {
+      setIsLangSwitching(false);
+    }, 260);
+  }, [lang]);
 
   useEffect(() => {
     // Persist language and update HTML dir and lang attributes
@@ -45,21 +75,34 @@ export default function App() {
   };
 
   return (
-    <div className={`min-h-screen transition-colors duration-500 selection:bg-hettaf-camel selection:text-hettaf-obsidian ${
-      theme === 'dark' ? 'bg-hettaf-obsidian text-white' : 'bg-hettaf-alabaster text-hettaf-charcoal'
+    <div className={`relative min-h-screen selection:bg-hettaf-camel selection:text-hettaf-obsidian ${
+      isThemeGliding ? 'theme-smooth-transition' : 'transition-colors duration-500'
+    } ${
+      theme === 'dark' ? 'bg-[#0e0d0b] text-white' : 'bg-[#EFEAE0] text-hettaf-charcoal'
     }`}>
       
+      {/* Fixed Warm Liquid-Glass Aurora Backdrop (shines through all frosted glass cards) */}
+      <div
+        aria-hidden="true"
+        className={`fixed inset-0 pointer-events-none z-0 transition-opacity duration-500 ${
+          theme === 'dark' ? 'glass-aurora-dark' : 'glass-aurora-light'
+        }`}
+      />
+
+      {/* Silky Scroll Progress Line */}
+      <ScrollProgress />
+
       {/* Header & Sticky Navigation */}
       <Navbar
         lang={lang}
-        setLang={setLang}
+        setLang={toggleLang}
         theme={theme}
-        setTheme={setTheme}
+        setTheme={toggleTheme}
         t={t}
         onOpenContact={scrollToContact}
       />
 
-      <main>
+      <main className={`relative z-10 ${isLangSwitching ? 'lang-switching-content' : 'lang-normal-content'}`}>
         {/* Full-Bleed Grand Architectural Hero with Brand Film Modal */}
         <Hero
           t={t}

@@ -7,18 +7,21 @@ export default function InvestorsSection({ t, theme, onOpenContact }) {
   const [roiCount, roiRef] = useCountUp(9.5, { duration: 1600, decimals: 1 });
 
   return (
-    <section id="investors" className={`w-full max-w-full overflow-hidden py-20 sm:py-28 md:py-36 border-t transition-colors duration-500 ${
+    <section id="investors" className={`relative w-full max-w-full overflow-hidden py-14 sm:py-20 md:py-24 border-t transition-colors duration-500 ${
       theme === 'dark'
         ? 'bg-hettaf-obsidian border-hettaf-borderDark text-white'
         : 'bg-hettaf-alabaster border-hettaf-borderLight text-hettaf-charcoal'
     }`}>
-      <div className="container-luxury">
+      <div className="pointer-events-none absolute -bottom-24 right-[14%] w-[440px] h-[280px] rounded-full blur-3xl bg-hettaf-camel/15 animate-ambient-breathe" aria-hidden="true" />
+      <div className="container-luxury relative z-10">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-14 items-center">
           
           {/* Text Info */}
           <AnimatedReveal direction="up" className="lg:col-span-7">
-            <span className="text-xs uppercase tracking-widest font-semibold text-hettaf-camel block mb-2 sm:mb-3">
+            <span className={`text-xs uppercase tracking-widest font-bold block mb-2 ${
+              theme === 'dark' ? 'text-hettaf-camel' : 'text-hettaf-deepTaupe'
+            }`}>
               {t.investors.badge}
             </span>
             <h2 className="text-2xl sm:text-4xl md:text-5xl font-normal tracking-tight mb-5 sm:mb-7 leading-tight">
@@ -42,10 +45,8 @@ export default function InvestorsSection({ t, theme, onOpenContact }) {
           {/* Metric Highlights */}
           <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
             <AnimatedReveal direction="up" delay={150}>
-              <div className={`p-6 sm:p-8 rounded-3xl border transition-all duration-500 hover:-translate-y-1.5 h-full ${
-                theme === 'dark'
-                  ? 'bg-hettaf-surfaceDark border-hettaf-borderDark hover:border-hettaf-camel/40 hover:shadow-2xl'
-                  : 'bg-white border-hettaf-borderLight hover:border-hettaf-taupe/40 hover:shadow-xl'
+              <div className={`p-6 sm:p-8 rounded-[1.75rem] transition-all duration-500 hover:-translate-y-1.5 h-full ${
+                theme === 'dark' ? 'glass-surface-dark' : 'glass-surface-light'
               }`}>
                 <div className="w-12 h-12 rounded-2xl bg-hettaf-camel/15 text-hettaf-camel flex items-center justify-center mb-4">
                   <ShieldCheck className="w-6 h-6" />
@@ -60,10 +61,8 @@ export default function InvestorsSection({ t, theme, onOpenContact }) {
             </AnimatedReveal>
 
             <AnimatedReveal direction="up" delay={250}>
-              <div ref={roiRef} className={`p-6 sm:p-8 rounded-3xl border transition-all duration-500 hover:-translate-y-1.5 h-full ${
-                theme === 'dark'
-                  ? 'bg-hettaf-surfaceDark border-hettaf-borderDark hover:border-hettaf-camel/40 hover:shadow-2xl'
-                  : 'bg-white border-hettaf-borderLight hover:border-hettaf-taupe/40 hover:shadow-xl'
+              <div ref={roiRef} className={`p-6 sm:p-8 rounded-[1.75rem] transition-all duration-500 hover:-translate-y-1.5 h-full ${
+                theme === 'dark' ? 'glass-surface-dark' : 'glass-surface-light'
               }`}>
                 <div className="w-12 h-12 rounded-2xl bg-hettaf-taupe/15 text-hettaf-taupe flex items-center justify-center mb-4">
                   <TrendingUp className="w-6 h-6" />

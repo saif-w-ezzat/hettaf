@@ -11,14 +11,17 @@ export default function CommunitiesSection({ t, theme }) {
   ];
 
   return (
-    <section id="communities" className={`w-full max-w-full overflow-hidden py-20 sm:py-28 md:py-36 transition-colors duration-500 ${
+    <section id="communities" className={`relative w-full max-w-full overflow-hidden py-14 sm:py-20 md:py-24 transition-colors duration-500 ${
       theme === 'dark' ? 'bg-hettaf-charcoal text-white' : 'bg-white text-hettaf-charcoal'
     }`}>
-      <div className="container-luxury">
+      <div className="pointer-events-none absolute top-20 left-[10%] w-[460px] h-[300px] rounded-full blur-3xl bg-hettaf-sand/15 animate-ambient-breathe" aria-hidden="true" />
+      <div className="container-luxury relative z-10">
         
         {/* Header */}
-        <AnimatedReveal direction="up" className="text-center max-w-3xl mx-auto mb-14 sm:mb-20 px-2">
-          <span className="text-xs uppercase tracking-widest font-semibold text-hettaf-camel block mb-2 sm:mb-3">
+        <AnimatedReveal direction="up" className="text-center max-w-3xl mx-auto mb-10 sm:mb-12 px-2">
+          <span className={`text-xs uppercase tracking-widest font-bold block mb-2 ${
+            theme === 'dark' ? 'text-hettaf-camel' : 'text-hettaf-deepTaupe'
+          }`}>
             {t.communities.badge}
           </span>
           <h2 className="text-2xl sm:text-4xl md:text-5xl font-normal tracking-tight mb-4 leading-tight">
@@ -32,16 +35,14 @@ export default function CommunitiesSection({ t, theme }) {
         </AnimatedReveal>
 
         {/* 4 Pillars Responsive Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-14 sm:mb-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-10 sm:mb-12 items-stretch">
           {features.map((feat, idx) => {
             const Icon = feat.icon;
             return (
               <AnimatedReveal key={idx} direction="up" delay={idx * 100}>
                 <div
-                  className={`p-6 sm:p-8 rounded-3xl border transition-all duration-500 hover:-translate-y-1.5 flex flex-col justify-between h-full group ${
-                    theme === 'dark'
-                      ? 'bg-hettaf-surfaceDark border-hettaf-borderDark hover:border-hettaf-camel/50 hover:shadow-2xl'
-                      : 'bg-hettaf-alabaster border-hettaf-borderLight hover:border-hettaf-taupe/50 hover:shadow-xl'
+                  className={`p-6 sm:p-8 rounded-[1.75rem] transition-all duration-500 hover:-translate-y-1.5 flex flex-col justify-between h-full group ${
+                    theme === 'dark' ? 'glass-surface-dark' : 'glass-surface-light'
                   }`}
                 >
                   <div>
