@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { ArrowDown, ArrowUpRight, Play, X, Volume2, Sparkles } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Play } from 'lucide-react';
+import BrandFilmModal from './BrandFilmModal';
 
 export default function Hero({ t, lang, onOpenContact }) {
   const [showFilmModal, setShowFilmModal] = useState(false);
@@ -10,11 +11,11 @@ export default function Hero({ t, lang, onOpenContact }) {
       {/* Background Architectural Image */}
       <div className="absolute inset-0 z-0 bg-hettaf-obsidian overflow-hidden">
         <picture>
-          <source media="(max-width: 640px)" srcSet="/images/hero_architectural_mobile.webp" type="image/webp" />
-          <source srcSet="/images/hero_architectural.webp" type="image/webp" />
+          <source media="(max-width: 640px)" srcSet="/images/hero_villas_mobile.webp" type="image/webp" />
+          <source srcSet="/images/hero_villas.webp" type="image/webp" />
           <img 
-            src="/images/hero_architectural.webp" 
-            alt="Hettaf Real Estate" 
+            src="/images/hero_villas.webp" 
+            alt="Hettaf Real Estate Villas" 
             loading="eager"
             fetchPriority="high"
             decoding="async"
@@ -29,8 +30,7 @@ export default function Hero({ t, lang, onOpenContact }) {
       <div className="relative z-10 container-luxury text-center text-white my-auto">
         
         {/* Brand Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-hettaf-sand text-[11px] sm:text-xs tracking-wider uppercase mb-6 sm:mb-8 animate-fade-in font-medium">
-          <Sparkles className="w-3.5 h-3.5 text-hettaf-camel" />
+        <div className="inline-flex items-center px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-hettaf-sand text-[11px] sm:text-xs tracking-wider uppercase mb-6 sm:mb-8 animate-fade-in font-medium">
           <span>{t.hero.badge}</span>
         </div>
 
@@ -83,91 +83,14 @@ export default function Hero({ t, lang, onOpenContact }) {
         <ArrowDown className="w-4 h-4 animate-bounce text-hettaf-camel" />
       </div>
 
-      {/* Brand Architectural Film Modal */}
+      {/* Animated Brand Identity Film Modal */}
       {showFilmModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-8 bg-black/90 backdrop-blur-lg animate-fade-in">
-          <div className="relative w-full max-w-5xl rounded-3xl overflow-hidden bg-hettaf-obsidian border border-hettaf-camel/30 shadow-2xl flex flex-col">
-            
-            {/* Modal Header */}
-            <div className="flex items-center justify-between p-4 sm:p-6 border-b border-white/10 bg-black/40">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-hettaf-camel/20 text-hettaf-camel flex items-center justify-center">
-                  <Play className="w-4 h-4 fill-hettaf-camel ms-0.5" />
-                </div>
-                <div>
-                  <h3 className="text-sm sm:text-base font-bold text-white tracking-tight">
-                    {t.filmModal?.title}
-                  </h3>
-                  <span className="text-[11px] text-gray-400 block">
-                    {t.filmModal?.desc}
-                  </span>
-                </div>
-              </div>
-
-              <button
-                onClick={() => setShowFilmModal(false)}
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
-                aria-label="Close film"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Cinema Viewport with Ken Burns Cinematic Reel */}
-            <div className="relative aspect-[16/9] w-full bg-black overflow-hidden group">
-              <img
-                src="/images/hero_architectural.webp"
-                alt="Hettaf Cinematic Reel"
-                className="w-full h-full object-cover animate-ken-burns opacity-85"
-              />
-
-              {/* Cinematic Letterbox & Gradient */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/50 pointer-events-none" />
-
-              {/* Center Play Overlay & Cinematic Tags */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6">
-                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-hettaf-camel text-hettaf-obsidian flex items-center justify-center shadow-2xl animate-pulse mb-4">
-                  <Play className="w-7 h-7 sm:w-8 sm:h-8 fill-hettaf-obsidian ms-1" />
-                </div>
-                <span className="px-3 py-1 rounded-full bg-black/60 border border-white/20 text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-hettaf-camel mb-2">
-                  4K Ultra HD • Riyadh Landmarks
-                </span>
-                <p className="text-xs sm:text-sm text-gray-200 max-w-md font-light">
-                  {lang === 'ar' ? 'رحلة بصرية تستعرض فلسفة هتاف في العمارة السلمانية والمجتمعات المستدامة' : 'A visual journey into Hettaf’s Salmani architecture and sustainable communities'}
-                </p>
-              </div>
-
-              {/* Bottom Cinema Controls Strip */}
-              <div className="absolute bottom-0 inset-x-0 p-4 sm:p-6 flex items-center justify-between text-xs text-white/80 bg-gradient-to-t from-black to-transparent">
-                <span className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-red-500 animate-ping" />
-                  <span>Hettaf Official Media Reel (2026)</span>
-                </span>
-                <div className="flex items-center gap-3">
-                  <Volume2 className="w-4 h-4 text-hettaf-camel" />
-                  <span>Stereo Master</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Modal Bottom CTA */}
-            <div className="p-4 sm:p-6 bg-hettaf-surfaceDark/80 flex flex-col sm:flex-row items-center justify-between gap-3">
-              <span className="text-xs text-gray-300">
-                {lang === 'ar' ? 'ترغب في معاينة المشاريع على أرض الواقع؟' : 'Interested in an exclusive private site viewing?'}
-              </span>
-              <div className="flex items-center gap-3 w-full sm:w-auto">
-                <a
-                  href="#projects"
-                  onClick={() => setShowFilmModal(false)}
-                  className="w-full sm:w-auto text-center px-6 py-2.5 rounded-full bg-hettaf-camel hover:bg-hettaf-sand text-hettaf-obsidian font-bold text-xs uppercase tracking-wider transition-all"
-                >
-                  {t.hero.exploreProjects}
-                </a>
-              </div>
-            </div>
-
-          </div>
-        </div>
+        <BrandFilmModal
+          onClose={() => setShowFilmModal(false)}
+          t={t}
+          lang={lang}
+          onOpenContact={onOpenContact}
+        />
       )}
 
     </section>

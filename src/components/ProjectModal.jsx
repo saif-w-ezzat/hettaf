@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { X, MapPin, Check, ArrowUpRight, Compass, Layers, Download, CheckCircle2 } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { X, MapPin, Check, ArrowUpRight, Compass, Layers, Download, CheckCircle2, FileText } from 'lucide-react';
 
 export default function ProjectModal({ project, onClose, t, theme, lang, onOpenContact }) {
   if (!project) return null;
@@ -7,6 +7,12 @@ export default function ProjectModal({ project, onClose, t, theme, lang, onOpenC
   const [activeTab, setActiveTab] = useState('3d'); // '3d' or 'blueprint'
   const [selectedPlanIdx, setSelectedPlanIdx] = useState(0);
   const [selectedImage, setSelectedImage] = useState(null);
+
+  useEffect(() => {
+    setSelectedImage(null);
+    setSelectedPlanIdx(0);
+    setActiveTab('3d');
+  }, [project?.id]);
 
   const plans = project.floorPlans || [];
   const currentPlan = plans[selectedPlanIdx] || plans[0];
@@ -95,10 +101,10 @@ export default function ProjectModal({ project, onClose, t, theme, lang, onOpenC
                     <button
                       key={gIdx}
                       onClick={() => setSelectedImage(img)}
-                      className={`relative w-20 h-13 rounded-lg overflow-hidden border-2 transition-all shrink-0 ${
+                      className={`relative w-24 h-16 rounded-lg overflow-hidden border-2 transition-all shrink-0 ${
                         (selectedImage || project.image) === img
                           ? 'border-hettaf-camel ring-2 ring-hettaf-camel/30 scale-105'
-                          : 'border-transparent opacity-60 hover:opacity-100'
+                          : 'border-transparent opacity-65 hover:opacity-100'
                       }`}
                     >
                       <img src={img} alt="" className="w-full h-full object-cover" />
@@ -159,7 +165,7 @@ export default function ProjectModal({ project, onClose, t, theme, lang, onOpenC
                         {lang === 'ar' ? 'المساحة الصافية' : 'Net Area'}: {lang === 'ar' ? currentPlan.areaAr : currentPlan.areaEn}
                       </div>
                       <a
-                        href="/brand/hettaf_profile.pdf"
+                        href={project.brochureUrl || '/brand/hettaf_profile.pdf'}
                         download
                         className="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition-all"
                       >
@@ -241,7 +247,8 @@ export default function ProjectModal({ project, onClose, t, theme, lang, onOpenC
             <div>
               <span className="text-[11px] text-gray-400 block mb-0.5">{t.projects.startingFrom}:</span>
               <span className="text-xl sm:text-2xl font-bold font-heading text-hettaf-camel">
-                {lang === 'ar' ? project.priceAr : project.priceEn} {t.projects.sar}
+                {lang === 'ar' ? project.priceAr : project.priceEn}
+                {project.isPriceNumeric !== false ? ` ${t.projects.sar}` : ''}
               </span>
             </div>
           </div>
@@ -308,9 +315,26 @@ export default function ProjectModal({ project, onClose, t, theme, lang, onOpenC
         </div>
 
         {/* Modal Actions */}
-        <div className={`p-4 sm:p-6 border-t flex items-center justify-end ${
+        <div className={`p-4 sm:p-6 border-t flex flex-col sm:flex-row items-center justify-between gap-3 ${
           theme === 'dark' ? 'bg-hettaf-surfaceDark border-hettaf-borderDark' : 'bg-gray-50 border-hettaf-borderLight'
         }`}>
+          {project.brochureUrl ? (
+            <a
+              href={project.brochureUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              download
+              className={`w-full sm:w-auto px-6 py-3.5 rounded-full text-xs font-bold flex items-center justify-center gap-2 border transition-all ${
+                theme === 'dark'
+                  ? 'bg-white/5 hover:bg-white/10 border-white/20 text-white'
+                  : 'bg-white hover:bg-gray-100 border-gray-300 text-hettaf-charcoal'
+              }`}
+            >
+              <FileText className="w-4 h-4 text-hettaf-camel" />
+              <span>{t.projects.downloadBrochure || (lang === 'ar' ? 'تحميل البروشور الرسمي PDF' : 'Download Official Brochure PDF')}</span>
+            </a>
+          ) : <div />}
+
           <button
             onClick={() => {
               onClose();

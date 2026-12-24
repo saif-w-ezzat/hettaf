@@ -67,11 +67,11 @@ export default function CommunitiesSection({ t, theme }) {
         <AnimatedReveal direction="up" delay={200}>
           <div className="relative rounded-3xl overflow-hidden shadow-2xl w-full min-h-[260px] sm:min-h-[360px] sm:aspect-[21/9] bg-hettaf-obsidian group">
             <picture>
-              <source media="(max-width: 640px)" srcSet="/images/lifestyle_community_mobile.webp" type="image/webp" />
-              <source srcSet="/images/lifestyle_community.webp" type="image/webp" />
+              <source media="(max-width: 640px)" srcSet="/images/lifestyle_terrace_mobile.webp" type="image/webp" />
+              <source srcSet="/images/lifestyle_terrace.webp" type="image/webp" />
               <img
-                src="/images/lifestyle_community.webp"
-                alt="Hettaf Lifestyle"
+                src="/images/lifestyle_terrace.webp"
+                alt="Hettaf Sky Terrace Lifestyle"
                 className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
                 loading="lazy"
                 decoding="async"

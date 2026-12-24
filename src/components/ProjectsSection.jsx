@@ -8,10 +8,7 @@ export default function ProjectsSection({ t, theme, lang, onSelectProject }) {
 
   const filtered = authenticProjects.filter((p) => {
     if (filter === 'all') return true;
-    if (filter === 'residential') return p.category === 'residential' || p.category === 'villas';
-    if (filter === 'commercial') return p.category === 'commercial';
-    if (filter === 'villas') return p.category === 'villas';
-    return true;
+    return p.category === filter;
   });
 
   return (
@@ -42,9 +39,9 @@ export default function ProjectsSection({ t, theme, lang, onSelectProject }) {
         <AnimatedReveal direction="up" delay={100} className="flex items-center gap-2.5 overflow-x-auto pb-4 mb-10 sm:mb-14 no-scrollbar w-full max-w-full">
           {[
             { id: 'all', label: t.projects.tabAll },
-            { id: 'residential', label: t.projects.tabResidential },
-            { id: 'villas', label: t.projects.tabVillas },
-            { id: 'commercial', label: t.projects.tabCommercial },
+            { id: 'villa-1', label: t.projects.tabVilla1 },
+            { id: 'villa-2', label: t.projects.tabVilla2 },
+            { id: 'villa-3', label: t.projects.tabVilla3 },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -62,8 +59,8 @@ export default function ProjectsSection({ t, theme, lang, onSelectProject }) {
           ))}
         </AnimatedReveal>
 
-        {/* 2-Column Luxury Project Grid with staggered reveal and smooth elevation */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 lg:gap-12 items-stretch">
+        {/* 3-Column Balanced Luxury Project Grid */}
+        <div className={`grid grid-cols-1 md:grid-cols-2 ${filtered.length === 1 ? 'lg:grid-cols-1 max-w-2xl mx-auto' : 'lg:grid-cols-3'} gap-8 sm:gap-8 lg:gap-10 items-stretch`}>
           {filtered.map((project, idx) => (
             <AnimatedReveal key={project.id} direction="up" delay={idx * 120} className="h-full">
               <div
@@ -139,16 +136,17 @@ export default function ProjectsSection({ t, theme, lang, onSelectProject }) {
                         {t.projects.startingFrom}
                       </span>
                       <span className="text-base sm:text-lg font-bold font-heading text-hettaf-camel">
-                        {lang === 'ar' ? project.priceAr : project.priceEn} {t.projects.sar}
+                        {lang === 'ar' ? project.priceAr : project.priceEn}
+                        {project.isPriceNumeric !== false ? ` ${t.projects.sar}` : ''}
                       </span>
                     </div>
 
                     <div className="text-left rtl:text-right">
                       <span className="text-[10px] sm:text-[11px] uppercase tracking-wider text-gray-400 block mb-0.5 font-medium">
-                        {t.projects.area}
+                        {t.projects.units}
                       </span>
                       <span className="text-xs sm:text-sm font-semibold">
-                        {lang === 'ar' ? project.areaAr : project.areaEn}
+                        {lang === 'ar' ? project.unitsAr : project.unitsEn}
                       </span>
                     </div>
                   </div>

@@ -47,21 +47,25 @@ export const translations = {
       downloadBrochure: "تحميل البروفايل المؤسسي (PDF)",
     },
     projects: {
-      badge: "مشاريعنا المميزة",
-      title: "صروح تعكس أرقى مفاهيم العمارة الحديثة",
-      subtitle: "مشاريع مختارة بعناية في مواقع استراتيجية واعدة بالنمو والقيمة المضافة.",
-      tabAll: "الكل",
+      badge: "مشاريعنا الحقيقية",
+      title: "فلل هتاف العقارية المكتملة والمعتمدة",
+      subtitle: "مجموعة فلل هتاف المنفذة فعلياً بأعلى معايير الجودة والعمارة الحديثة، موثقة بصور حقيقية وشهادة إشغال رسمية من أمانة منطقة الرياض.",
+      tabAll: "جميع الفلل",
+      tabVilla1: "فيلا 1",
+      tabVilla2: "فيلا 2",
+      tabVilla3: "فيلا 3 (روف وتيراس)",
       tabResidential: "سكني",
       tabCommercial: "تجاري وأعمال",
       tabVillas: "فلل وقصور",
-      units: "الوحدات",
-      area: "المساحة",
-      startingFrom: "الأسعار تبدأ من",
+      units: "مكونات الفيلا",
+      area: "نوع الوحدة",
+      startingFrom: "السعر",
       sar: "ريال",
-      exploreDetails: "استكشف المشروع",
+      exploreDetails: "استكشف التفاصيل والصور",
       completion: "نسبة الإنجاز",
       readyDelivery: "جاهز للتسليم الفوري",
       underConstruction: "قيد التنفيذ • وافي",
+      downloadBrochure: "تحميل البروشور الرسمي PDF",
     },
     communities: {
       badge: "مجتمعات هتاف",
@@ -214,21 +218,25 @@ export const translations = {
       downloadBrochure: "Download Corporate Profile (PDF)",
     },
     projects: {
-      badge: "Featured Portfolio",
-      title: "Architectural Landmarks of Enduring Distinction",
-      subtitle: "Carefully positioned in prime growth corridors with high capital appreciation potential.",
-      tabAll: "All",
+      badge: "Our Real Portfolio",
+      title: "Completed & Certified Hettaf Villas",
+      subtitle: "Real built villas by Hettaf Real Estate crafted to contemporary standards, documented with authentic photography and an official Riyadh Municipality Occupancy Certificate.",
+      tabAll: "All Villas",
+      tabVilla1: "Villa 1",
+      tabVilla2: "Villa 2",
+      tabVilla3: "Villa 3 (Sky Terrace)",
       tabResidential: "Residential",
       tabCommercial: "Commercial & Offices",
       tabVillas: "Villas & Mansions",
-      units: "Units",
-      area: "Area",
-      startingFrom: "Prices starting from",
+      units: "Layout",
+      area: "Unit Type",
+      startingFrom: "Pricing",
       sar: "SAR",
-      exploreDetails: "View Project",
+      exploreDetails: "View Photos & Details",
       completion: "Construction Progress",
       readyDelivery: "Ready for Handover",
       underConstruction: "Under Development • Wafi Approved",
+      downloadBrochure: "Download Official Brochure PDF",
     },
     communities: {
       badge: "Hettaf Communities",
@@ -336,267 +344,301 @@ export const translations = {
 
 export const authenticProjects = [
   {
-    id: "hettaf-villas-suwaidi-1360",
-    titleAr: "فلل هتاف ريزيدنس (قطعة 1360)",
-    titleEn: "Hettaf Residence Villas (Plot 1360)",
+    id: "hettaf-villa-1",
+    titleAr: "فلل هتاف - فيلا 1",
+    titleEn: "Hettaf Villas - Villa 1",
     locationAr: "غرب الرياض - حي السويدي الغربي",
-    locationEn: "West Riyadh - Al-Suwaidi Al-Gharbi District",
-    category: "residential",
+    locationEn: "West Riyadh - Al-Suwaidi Al-Gharbi",
+    category: "villa-1",
     status: "ready",
     completionRate: 100,
     certified: true,
     certificateUrl: "/documents/occupancy_certificate_1360.pdf",
     certificateNumber: "1446-08-16671",
-    areaAr: "310 م² - 380 م²",
-    areaEn: "310 sqm - 380 sqm",
-    unitsAr: "فلل دوبلكس فاخرة • شهادة إشغال أمانة الرياض",
-    unitsEn: "Luxury Duplex Villas • Official Occupancy Certificate",
-    priceAr: "1,650,000",
-    priceEn: "1,650,000",
-    image: "/images/villas_1360.webp",
-    mobileImage: "/images/villas_1360_mobile.webp",
+    brochureUrl: "/documents/hettaf_villa_1.pdf",
+    areaAr: "فيلا عصرية مع فناء جانبي",
+    areaEn: "Modern Villa with Side Courtyard",
+    unitsAr: "2 صالة • 3 غرف نوم • 3 حمامات",
+    unitsEn: "2 Living/Dining Halls • 3 Bedrooms • 3 Baths",
+    priceAr: "عند الطلب",
+    priceEn: "Upon Request",
+    isPriceNumeric: false,
+    image: "/images/projects/villa1/cover.webp",
+    mobileImage: "/images/projects/villa1/cover_mobile.webp",
     gallery: [
-      "/images/villas_1360.webp",
-      "/images/villas_1360_terrace.webp",
-      "/images/villas_1360_interior.webp"
+      "/images/projects/villa1/cover.webp",
+      "/images/projects/villa1/01_facade.webp",
+      "/images/projects/villa1/02_courtyard.webp",
+      "/images/projects/villa1/03_dining1.webp",
+      "/images/projects/villa1/04_vanity.webp",
+      "/images/projects/villa1/05_dining2.webp",
+      "/images/projects/villa1/06_living.webp",
+      "/images/projects/villa1/07_bedroom1.webp",
+      "/images/projects/villa1/08_bedroom2.webp",
+      "/images/projects/villa1/09_bathroom.webp"
     ],
-    descAr: "صرح سكني منجز ومكتمل 100% صادر له شهادة إشغال رسمية من أمانة منطقة الرياض (بلدية العريجاء - رقم 16671). فلل دوبلكس عصرية بتشطيبات حجر طبيعي فائقة الفخامة، وفناء داخلي خاص، وسكاي تيراس مفتوح، وحمامات معلقة برخام فاخر.",
-    descEn: "100% fully completed landmark residential project certified with official Riyadh Municipality Occupancy Certificate (Al-Urayja). Modern stone duplex villas featuring private courtyards, luxury marble finishes, and open sky terraces.",
+    descAr: "فيلا حديثة بتشطيبات فاخرة من الحجر الطبيعي، تضم مدخلاً خاصاً وفناءً خارجياً وممراً جانبياً واسعاً بإطلالات زجاجية، مع صالتَي طعام ومعيشة متصلتَين بأبواب خشبية سحابة ومغاسل رخامية فاخرة وغرف نوم بإضاءة طبيعية.",
+    descEn: "Contemporary villa finished in natural stone featuring a private front courtyard, glass-lined side walkway, two connected dining & living halls with pocket wooden doors, marble floating vanity, and sunlit bedrooms.",
     featuresAr: [
-      "شهادة إشغال رسمية من أمانة منطقة الرياض",
-      "واجهات حجرية عصرية ذات عزل حراري ومائي فائق",
-      "سكاي تيراس واسع بإطلالة مفتوحة وجلسة شواء",
-      "مجلس ضيافة وصالات معيشة عائلية بإنارة طبيعية",
-      "ضمانات إنشائية متكاملة ومطابقة تامة لكود البناء السعودي"
+      "واجهات حجرية حديثة مع بوابات ألمنيوم سوداء",
+      "فناء خارجي خاص وممر جانبي مطل على الصالة",
+      "صالتا طعام ومعيشة متصلتان بأبواب خشبية سحابة",
+      "مغاسل رخامية معلقة وحمامات بدش مطري فاخر",
+      "غرفة غسيل مستقلة وتمديدات مطبخ وتكييف جاهزة",
+      "شهادة إشغال رسمية من أمانة منطقة الرياض"
     ],
     featuresEn: [
-      "Official Riyadh Municipality Occupancy Certificate",
-      "Contemporary insulated natural stone facades",
-      "Expansive private open-view sky terrace",
-      "Sunlit family living & formal majlis reception",
-      "Full structural warranties compliant with Saudi Building Code"
+      "Contemporary stone facade with matte black metal doors",
+      "Private front courtyard & sunlit side walkway",
+      "Two connected dining/living halls with wooden pocket doors",
+      "Suspended marble vanity & black rain-shower bathrooms",
+      "Dedicated laundry room & ready kitchen/AC provisions",
+      "Official Riyadh Municipality Occupancy Certificate"
     ],
     floorPlans: [
       {
         id: "ground",
-        nameAr: "الدور الأرضي - الاستقبال والمعيشة",
-        nameEn: "Ground Floor - Living & Reception",
-        areaAr: "135 م²",
-        areaEn: "135 sqm",
+        nameAr: "الدور الأرضي - الاستقبال والصالات",
+        nameEn: "Ground Floor - Courtyard & Halls",
+        areaAr: "حسب البروشور الرسمي",
+        areaEn: "Per Official Brochure",
         spacesAr: [
-          "مجلس ضيافة رسمي مستقل مع مغاسل وحمام (6.2 × 4.4 م)",
-          "صالة معيشة عائلية واسعة بإطلالة على الارتداد (6.5 × 4.8 م)",
-          "مطبخ بتمديدات جاهزة ونظام شفط مركزي",
-          "فناء خارجي وكراج سيارة بباب أوتوماتيكي ذكي"
+          "فناء أمامي خاص وموقف سيارة مباشر على الشارع",
+          "ممر جانبي طويل بواجهات زجاجية سوداء",
+          "صالة طعام 1 بباب خشبي سحاب ومغسلة رخامية وحمام ضيوف",
+          "صالة طعام ومعيشة 2 واسعة مفتوحة على الفناء الجانبي",
+          "مساحة مطبخ مجهزة بالتمديدات + غرفة غسيل"
         ],
         spacesEn: [
-          "Formal Reception Majlis with Washrooms (6.2 × 4.4 m)",
-          "Spacious Family Living Hall (6.5 × 4.8 m)",
-          "Fitted Kitchen with Central Exhaust Provisions",
-          "Outdoor Courtyard & Automated Shutter Garage"
+          "Private front parking courtyard opening to the street",
+          "Side walkway lined with wide black-framed glass doors",
+          "Dining Hall 1 with wooden pocket door & marble guest vanity",
+          "Expansive Dining Hall 2 opening onto the side patio",
+          "Kitchen prep area with full utilities + laundry room"
         ]
       },
       {
         id: "upper",
-        nameAr: "الدور الأول - أجنحة النوم",
-        nameEn: "First Floor - Bedroom Suites",
-        areaAr: "125 م²",
-        areaEn: "125 sqm",
+        nameAr: "الدور الأول - غرف النوم والحمامات",
+        nameEn: "First Floor - Bedrooms & Bathrooms",
+        areaAr: "حسب البروشور الرسمي",
+        areaEn: "Per Official Brochure",
         spacesAr: [
-          "جناح نوم رئيسي ماستر مع حمام رخامي معلق وغرفة ملابس",
-          "غرفتا نوم إضافيتان للأبناء بحمام مستقل",
-          "صالة توزيع عائلية علوية"
+          "غرفة نوم رئيسية (Bedroom 1) بحمام خاص ونوافذ طولية",
+          "غرفتا نوم إضافيتان (Bedroom 2) بإضاءة طبيعية وسبوت لايت",
+          "حمام مشترك (Bathroom Common) بتصريف مخفي وكراسي معلقة"
         ],
         spacesEn: [
-          "Master Bedroom Suite with Suspended Marble Bath & Walk-in",
-          "Two Additional Bedrooms with Shared Bathroom",
-          "Upper Family Foyer"
-        ]
-      },
-      {
-        id: "roof",
-        nameAr: "الملحق والسطح - سكاي تيراس",
-        nameEn: "Roof Level - Sky Terrace",
-        areaAr: "65 م²",
-        areaEn: "65 sqm",
-        spacesAr: [
-          "سكاي تيراس مفتوح وجلسة شواء عائلية",
-          "غرفة خادمة متكاملة بدورة مياه خاصة",
-          "غرفة غسيل وتخزين مجهزة"
-        ],
-        spacesEn: [
-          "Open Sky Terrace with Family BBQ Deck",
-          "Dedicated Maid Suite with Private Bathroom",
-          "Fitted Laundry & Storage Room"
+          "Master Bedroom 1 with tall windows & en-suite bathroom",
+          "Additional bedrooms (Bedroom 2) with natural light & recessed LEDs",
+          "Common bathroom with rain shower, linear drain & wall-hung WC"
         ]
       }
     ]
   },
   {
-    id: "hettaf-residence-malqa",
-    titleAr: "هتاف ريزيدنس (الملقا)",
-    titleEn: "Hettaf Residence Al-Malqa",
-    locationAr: "شمال الرياض - حي الملقا",
-    locationEn: "North Riyadh - Al Malqa District",
-    category: "residential",
-    status: "under_construction",
-    completionRate: 75,
-    areaAr: "165 م² - 310 م²",
-    areaEn: "165 sqm - 310 sqm",
-    unitsAr: "64 شقة وبنتهاوس فاخر",
-    unitsEn: "64 Luxury Apartments & Penthouses",
-    priceAr: "1,850,000",
-    priceEn: "1,850,000",
-    image: "/images/residence_malqa.webp",
-    mobileImage: "/images/residence_malqa_mobile.webp",
-    descAr: "صرح معماري سكني فاخر يقع في قلب حي الملقا الراقي، يدمج بين الخصوصية العائلية والخدمات الفندقية ونوادي الاسترخاء الخاصة.",
-    descEn: "An architectural residential icon in prime Al-Malqa, featuring serene private courtyards, smart automation, and private fitness lounges.",
-    featuresAr: ["شرفات واسعة بإطلالات بانورامية", "أنظمة منزلية ذكية بالكامل", "تكييف مخفي موفر للطاقة", "مواقف سفلية خاصة مع شواحن كهربائية", "ضمانات إنشائية ممتدة لـ 10 سنوات"],
-    featuresEn: ["Expansive panoramic terraces", "Full smart-home integration", "Energy-efficient concealed AC", "Private underground parking with EV chargers", "10-year comprehensive structural warranty"],
-    floorPlans: [
-      {
-        id: "ground",
-        nameAr: "الدور الأرضي - نموذج العائلة",
-        nameEn: "Ground Level - Family Layout",
-        areaAr: "165 م²",
-        areaEn: "165 sqm",
-        spacesAr: ["مجلس ضيافة رسمي (6.0 × 4.5 م)", "صالة معيشة بإطلالة على الحديقة (6.8 × 4.8 م)", "مطبخ مفتوح بنظام جزيرة ذكي", "حديقة خاصة وتراس خارجي (28 م²)"],
-        spacesEn: ["Formal Reception Majlis (6.0 × 4.5 m)", "Garden-view Family Living (6.8 × 4.8 m)", "Designer Smart Island Kitchen", "Private Landscaped Garden & Patio (28 sqm)"]
-      },
-      {
-        id: "upper",
-        nameAr: "الدور الأول - الأجنحة الملكية",
-        nameEn: "Upper Level - Master Suites",
-        areaAr: "145 م²",
-        areaEn: "145 sqm",
-        spacesAr: ["جناح نوم رئيسي ملكي مع دريسنج وجاكوزي (7.2 × 5.0 م)", "2 أجنحة نوم ماستر إضافية بحمامات خاصة", "صالة علوية خاصة للمعيشة", "ركن قهوة وبانتري تحضيري"],
-        spacesEn: ["Master Presidential Suite with Walk-in & Jacuzzi (7.2 × 5.0 m)", "2 Additional En-suite Master Bedrooms", "Private Upper Family Retreat", "Morning Coffee Pantry Bar"]
-      }
-    ]
-  },
-  {
-    id: "hettaf-villas-hittin",
-    titleAr: "قصور وفلل السمو (حطين)",
-    titleEn: "Al-Sumou Villas Hittin",
-    locationAr: "شمال الرياض - حي حطين الراقي",
-    locationEn: "North Riyadh - Hittin District",
-    category: "villas",
+    id: "hettaf-villa-2",
+    titleAr: "فلل هتاف - فيلا 2",
+    titleEn: "Hettaf Villas - Villa 2",
+    locationAr: "غرب الرياض - حي السويدي الغربي",
+    locationEn: "West Riyadh - Al-Suwaidi Al-Gharbi",
+    category: "villa-2",
     status: "ready",
     completionRate: 100,
-    areaAr: "480 م² - 720 م²",
-    areaEn: "480 sqm - 720 sqm",
-    unitsAr: "18 فيلا مستقلة وقصر",
-    unitsEn: "18 Independent Mansions & Villas",
-    priceAr: "5,200,000",
-    priceEn: "5,200,000",
-    image: "/images/villas_hittin.webp",
-    mobileImage: "/images/villas_hittin_mobile.webp",
-    descAr: "فلل مستقلة ذات طابع معماري نجدى حديث (العمارة السلمانية)، تتميز بحدائق داخلية ومسابح خاصة ومصاعد بانورامية.",
-    descEn: "Private signature villas embodying contemporary Salmani architecture, with secluded courtyards, Italian elevators, and private lap pools.",
-    featuresAr: ["مسبح وحديقة داخلية منعزلة", "مصعد إيطالي هادئ بالكامل", "مجلس ضيافة مستقل بمدخل فندقي", "تشطيبات رخامية إيطالية فاخرة", "أجنحة نوم رئيسية متكاملة"],
-    featuresEn: ["Secluded swimming pool and courtyard", "Italian quiet panoramic lift", "Independent majlis with private guest foyer", "First-choice Italian marble finishes", "Master suites with walk-in closets"],
+    certified: true,
+    certificateUrl: "/documents/occupancy_certificate_1360.pdf",
+    certificateNumber: "1446-08-16671",
+    brochureUrl: "/documents/hettaf_villa_2.pdf",
+    areaAr: "فيلا بتصميم حجري وفناء واسع",
+    areaEn: "Stone-Clad Villa with Spacious Patio",
+    unitsAr: "2 صالة بانورامية • 3 غرف نوم • 3 حمامات",
+    unitsEn: "2 Panoramic Halls • 3 Bedrooms • 3 Baths",
+    priceAr: "عند الطلب",
+    priceEn: "Upon Request",
+    isPriceNumeric: false,
+    image: "/images/projects/villa2/cover.webp",
+    mobileImage: "/images/projects/villa2/cover_mobile.webp",
+    gallery: [
+      "/images/projects/villa2/cover.webp",
+      "/images/projects/villa2/01_courtyard.webp",
+      "/images/projects/villa2/02_dining1.webp",
+      "/images/projects/villa2/03_dining2.webp",
+      "/images/projects/villa2/04_patio_doors.webp",
+      "/images/projects/villa2/05_patio_ext.webp",
+      "/images/projects/villa2/06_bedroom1.webp",
+      "/images/projects/villa2/07_bedroom2.webp",
+      "/images/projects/villa2/08_bathroom.webp"
+    ],
+    descAr: "فيلا منفذة بتصميم هندسي معاصر يجمع بين الكتل الحجرية الفاتحة والإطارات السوداء الأنيقة، تتميز بصالة معيشة واسعة تفتح بأبواب زجاجية منزلقة كاملة على الممر الجانبي مع إنارة طبيعية وفيرة وتشطيبات داخلية راقية.",
+    descEn: "Architecturally crafted stone-clad villa highlighted by matte black glazing, a spacious main living hall with full-width sliding patio doors, generous daylight, and refined interior finishes throughout.",
+    featuresAr: [
+      "كتل معمارية مكسوة بالحجر الطبيعي الفاخر",
+      "أبواب زجاجية منزلقة بانورامية تفتح على الفناء الجانبي",
+      "صالة طعام 1 بباب خشبي سحاب ومغسلة رخامية وحمام ضيوف",
+      "غرفة نوم رئيسية ماستر بدش مطري وإطارات نوافذ سوداء",
+      "إضاءة سبوت لايت غاطسة وتأسيس كهرباء وتكييف متكامل",
+      "شهادة إشغال رسمية من أمانة منطقة الرياض"
+    ],
+    featuresEn: [
+      "Crisp architectural masses clad in natural light stone",
+      "Full-width black sliding glass doors to the side patio",
+      "Dining Hall 1 with sliding wood door & marble guest vanity",
+      "En-suite Bedroom 1 with frosted tall window & rain shower",
+      "Recessed ceiling spotlights & full electrical/AC rough-in",
+      "Official Riyadh Municipality Occupancy Certificate"
+    ],
     floorPlans: [
       {
         id: "ground",
-        nameAr: "الدور الأرضي - الاستقبال والضيافة",
-        nameEn: "Ground Level - Grand Reception",
-        areaAr: "260 م²",
-        areaEn: "260 sqm",
-        spacesAr: ["بهو استقبال رخامي بارتفاع مزدوج (7.5 × 6.0 م)", "مجلس رجال مستقل مع خدمات ضيافة (8.0 × 5.5 م)", "صالة طعام رسمية وصالة عائلية بانورامية", "مسبح خارجي متدفق وحديقة نجدية خاصة"],
-        spacesEn: ["Double-height Grand Marble Foyer (7.5 × 6.0 m)", "Independent Guest Majlis with Private Washrooms (8.0 × 5.5 m)", "Formal Dining & Panoramic Family Living", "Cascading Private Pool & Salmani Courtyard"]
+        nameAr: "الدور الأرضي - المدخل والصالات البانورامية",
+        nameEn: "Ground Floor - Entry & Glass Patio Halls",
+        areaAr: "حسب البروشور الرسمي",
+        areaEn: "Per Official Brochure",
+        spacesAr: [
+          "واجهة رئيسية ومدخل بعتبات رخامية داكنة وإضاءة خارجية",
+          "فناء أمامي واسع وممر جانبي منار بوحدات جدارية",
+          "صالة طعام 1 متصلة بصالة 2 عبر باب خشبي سحاب",
+          "مغاسل رخامية معلقة وحمام ضيوف منفصل",
+          "صالة معيشة 2 واسعة بأبواب زجاجية منزلقة + منطقة مطبخ"
+        ],
+        spacesEn: [
+          "Feature front entrance with dark marble steps & sconce lighting",
+          "Generous front courtyard & illuminated side walkway",
+          "Dining Hall 1 connected to Hall 2 via pocket wooden door",
+          "Floating marble vanity & separate guest WC",
+          "Wide Living Hall 2 with sliding glass patio doors + kitchen zone"
+        ]
+      },
+      {
+        id: "upper",
+        nameAr: "الدور الأول - الأجنحة وغرف النوم",
+        nameEn: "First Floor - En-suite & Bedrooms",
+        areaAr: "حسب البروشور الرسمي",
+        areaEn: "Per Official Brochure",
+        spacesAr: [
+          "جناح نوم رئيسي (Bedroom 1) بنوافذ طولية وحمام داخلي بدش مطري",
+          "غرفتا نوم إضافيتان (Bedroom 2) بتوزيع عملي وإضاءة طبيعية",
+          "حمام مشترك بتشطيبات سيراميك بيج دافئة وأطقم معلقة"
+        ],
+        spacesEn: [
+          "Master Bedroom 1 with tall frosted window & rain-shower en-suite",
+          "Additional bedrooms (Bedroom 2) with bright vertical windows",
+          "Common bathroom in warm beige tile with matte black fixtures"
+        ]
+      }
+    ]
+  },
+  {
+    id: "hettaf-villa-3",
+    titleAr: "فلل هتاف - فيلا 3 (مع روف وتيراس)",
+    titleEn: "Hettaf Villas - Villa 3 (Sky Terrace)",
+    locationAr: "غرب الرياض - حي السويدي الغربي",
+    locationEn: "West Riyadh - Al-Suwaidi Al-Gharbi",
+    category: "villa-3",
+    status: "ready",
+    completionRate: 100,
+    certified: true,
+    certificateUrl: "/documents/occupancy_certificate_1360.pdf",
+    certificateNumber: "1446-08-16671",
+    brochureUrl: "/documents/hettaf_villa_3.pdf",
+    areaAr: "فيلا متكاملة • 3 أدوار + روف",
+    areaEn: "Flagship Villa • 4 Beds + Sky Terrace",
+    unitsAr: "4 غرف نوم • صالة مفتوحة • روف وتيراس",
+    unitsEn: "4 Bedrooms • Open Hall • Roof Sky Terrace",
+    priceAr: "عند الطلب",
+    priceEn: "Upon Request",
+    isPriceNumeric: false,
+    image: "/images/projects/villa3/cover.webp",
+    mobileImage: "/images/projects/villa3/cover_mobile.webp",
+    gallery: [
+      "/images/projects/villa3/cover.webp",
+      "/images/projects/villa3/01_row_exterior.webp",
+      "/images/projects/villa3/02_staircase.webp",
+      "/images/projects/villa3/03_dining_hall.webp",
+      "/images/projects/villa3/04_living_hall.webp",
+      "/images/projects/villa3/05_bedroom1_corner.webp",
+      "/images/projects/villa3/06_marble_vanity.webp",
+      "/images/projects/villa3/07_bathroom.webp",
+      "/images/projects/villa3/08_bedroom2.webp",
+      "/images/projects/villa3/09_bedroom3_view.webp",
+      "/images/projects/villa3/10_roof_lounge.webp",
+      "/images/projects/villa3/11_sky_terrace.webp"
+    ],
+    descAr: "النموذج الأبرز ضمن مشروع فلل هتاف، يضم مدخلين مستقلين، ودرجاً رخامياً بدرابزين زجاجي عصري، وصالة طعام ومعيشة واسعة مفتوحة، و4 غرف نوم منها غرفة رئيسية بنوافذ بانورامية على الزاوية، بالإضافة إلى صالة روف علوية وتيراس سطح واسع بإطلالة مفتوحة.",
+    descEn: "The flagship model of Hettaf Villas featuring dual independent entrances, a marble staircase with frameless glass balustrade, open dining & living hall, 4 bedrooms including a panoramic corner master suite, plus a rooftop lounge opening onto an expansive Sky Terrace.",
+    featuresAr: [
+      "مدخلان مستقلان وفناء أمامي مبلط بإضاءة جدارية",
+      "درج داخلي من الرخام الطبيعي بدرابزين زجاجي شفاف",
+      "صالة معيشة وطعام مفتوحة مع منطقة تجهيز مطبخ",
+      "4 غرف نوم تشمل ماستر بنوافذ زاوية بانورامية",
+      "صالة روف علوية بأبواب سحابة تفتح على سكاي تيراس واسع",
+      "شهادة إشغال رسمية من أمانة منطقة الرياض"
+    ],
+    featuresEn: [
+      "Dual independent black steel entrances & tiled front courtyard",
+      "Natural marble staircase with frameless glass balustrade",
+      "Wide open dining & living hall with dedicated kitchen zone",
+      "4 bedrooms including a corner panoramic window suite",
+      "Rooftop lounge opening onto a huge tiled Sky Terrace",
+      "Official Riyadh Municipality Occupancy Certificate"
+    ],
+    floorPlans: [
+      {
+        id: "ground",
+        nameAr: "الدور الأرضي - المدخلين والصالة المفتوحة",
+        nameEn: "Ground Floor - Dual Entry & Open Hall",
+        areaAr: "حسب البروشور الرسمي",
+        areaEn: "Per Official Brochure",
+        spacesAr: [
+          "فناء أمامي متناظر بمدخلين مستقلين وأبواب معدنية سوداء",
+          "صالة طعام ومعيشة مفتوحة واسعة بإنارة غاطسة",
+          "منطقة تجهيز مطبخ بتمديدات سباكة وكهرباء مكتملة",
+          "مغاسل رخامية فاخرة وحمام ضيوف + غرفة غسيل"
+        ],
+        spacesEn: [
+          "Symmetrical front courtyard with dual independent entrances",
+          "Spacious open dining & living hall with recessed spotlights",
+          "Kitchen preparation area with full plumbing & power points",
+          "Floating marble vanity & guest WC + laundry room"
+        ]
       },
       {
         id: "first",
-        nameAr: "الدور الأول - الأجنحة الخاصة",
-        nameEn: "First Level - Private En-suites",
-        areaAr: "240 م²",
-        areaEn: "240 sqm",
-        spacesAr: ["جناح رئيسي امبراطوري مع شرفة خاصة وخزانة ملابس (8.5 × 5.5 م)", "3 أجنحة نوم ماستر خاصة للأبناء", "صالة جلوس عائلية علوية بإطلالة مسبح", "مصعد بانورامي يخدم كافة الأدوار"],
-        spacesEn: ["Imperial Master Suite with Terrace & Walk-in Dressing (8.5 × 5.5 m)", "3 Independent Junior En-suites", "Upper Family Lounge overlooking Courtyard", "Panoramic Silent Italian Elevator"]
+        nameAr: "الدور الأول - 4 غرف نوم وحمامات",
+        nameEn: "First Floor - 4 Bedrooms & Bathrooms",
+        areaAr: "حسب البروشور الرسمي",
+        areaEn: "Per Official Brochure",
+        spacesAr: [
+          "درج رخامي فاخر بدرابزين زجاجي وموزع غرف علوي",
+          "غرفة نوم رئيسية (Bedroom 1) بنوافذ بانورامية على الزاوية",
+          "غرفة نوم 2 بحمام داخلي خاص (Bedroom 2)",
+          "غرفة نوم 3 بإطلالة مفتوحة + غرفة نوم 4 بحمام خاص",
+          "حمام مشترك بتصريف مخفي ودش مطري"
+        ],
+        spacesEn: [
+          "Marble staircase with glass balustrade & upper landing",
+          "Bedroom 1 with corner panoramic windows & marble vanity",
+          "Bedroom 2 with private en-suite bathroom & shower",
+          "Bedroom 3 with open skyline view + Bedroom 4 with bathroom",
+          "Common bathroom with rain shower & concealed linear drain"
+        ]
       },
       {
         id: "roof",
-        nameAr: "الملحق والسطح - سكاي لاونج",
-        nameEn: "Sky Terrace & Penthouse Lounge",
-        areaAr: "120 م²",
-        areaEn: "120 sqm",
-        spacesAr: ["لاونج خارجي وسكاي تيراس بإطلالة بانورامية", "منطقة شواء متكاملة وجلسة شتوية", "جناح خادمة متكامل وغرفة غسيل مجهزة", "صالة رياضية منزلية مطلة"],
-        spacesEn: ["Open Sky Terrace with Skyline Panoramic Views", "Integrated Outdoor BBQ & Winter Lounge", "Maid & Utility Laundry Suite", "Private Gym overlooking the Sky"]
-      }
-    ]
-  },
-  {
-    id: "hettaf-business-tower",
-    titleAr: "برج هتاف للأعمال (طريق الملك فهد)",
-    titleEn: "Hettaf Business Tower",
-    locationAr: "الرياض - محور طريق الملك فهد",
-    locationEn: "North Riyadh - King Fahd Central Axis",
-    category: "commercial",
-    status: "under_construction",
-    completionRate: 55,
-    areaAr: "120 م² - 1,400 م²",
-    areaEn: "120 sqm - 1,400 sqm",
-    unitsAr: "95 مكتباً ومعرضاً رئيسياً",
-    unitsEn: "95 Premium Corporate Offices",
-    priceAr: "3,400,000",
-    priceEn: "3,400,000",
-    image: "/images/tower_business.webp",
-    mobileImage: "/images/tower_business_mobile.webp",
-    descAr: "وجهة الأعمال الرائدة بتصميم زجاجي أيقوني وشهادة LEED الذهبية، مكاتب تنفيذية مصممة للشركات العالمية والمحلية الكبرى.",
-    descEn: "A visionary corporate headquarters featuring LEED Gold certification, smart building infrastructure, and executive floorplates.",
-    featuresAr: ["شهادة LEED الذهبية للاستدامة", "10 مصاعد فائقة السرعة", "مركز أعمال وقاعات اجتماعات VIP", "عائد تأجيري سنوي مستهدف 9.5%", "مواقف ذكية متعددة الأدوار"],
-    featuresEn: ["LEED Gold Green Building certification", "10 high-speed destination elevators", "VIP executive lounge & conference facilities", "Targeted annual rental yield of 9.5%", "Multi-level smart valet parking"],
-    floorPlans: [
-      {
-        id: "office-typical",
-        nameAr: "المخطط النموذجي للمكاتب التنفيذية",
-        nameEn: "Typical Executive Floorplate",
-        areaAr: "420 م²",
-        areaEn: "420 sqm",
-        spacesAr: ["مكاتب تنفيذية مفتوحة بدون أعمدة عائقة (Open Plan)", "قاعة اجتماعات كبرى بإطلالة بانورامية على طريق الملك فهد", "منطقة استقبال VIP ومصاعد مخصصة للرؤساء التنفيذيين", "غرف خوادم وبنية تحتية سحابية ذكية فائقة السرعة"],
-        spacesEn: ["Column-free Open Executive Floorplate (420 sqm)", "Boardroom overlooking King Fahd Axis Skyline", "VIP Reception Foyer with Direct Executive Elevators", "Dedicated High-speed Telecom & Server Backbone"]
-      }
-    ]
-  },
-  {
-    id: "hettaf-oasis-narjis",
-    titleAr: "واحة هتاف السكنية (النرجس)",
-    titleEn: "Hettaf Oasis Al-Narjis",
-    locationAr: "شمال الرياض - حي النرجس",
-    locationEn: "North Riyadh - Al Narjis Community",
-    category: "residential",
-    status: "under_construction",
-    completionRate: 40,
-    areaAr: "155 م² - 290 م²",
-    areaEn: "155 sqm - 290 sqm",
-    unitsAr: "140 تاون هاوس وشقة عائلية",
-    unitsEn: "140 Family Townhouses & Condos",
-    priceAr: "1,450,000",
-    priceEn: "1,450,000",
-    image: "/images/oasis_narjis.webp",
-    mobileImage: "/images/oasis_narjis_mobile.webp",
-    descAr: "مجتمع سكني مسوّر يوفر بيئة آمنة وهادئة للعائلات، مع ممرات مشاة وحدائق ومراكز خدمات متكاملة تلبي كافة الاحتياجات اليومية.",
-    descEn: "A masterplanned gated family community with lush linear parks, sports courts, and convenient retail, engineered for serene daily living.",
-    featuresAr: ["مجتمع مسوّر بنظام حراسة إلكتروني", "حدائق ومسارات للمشي والدراجات", "حضانة أطفال ومسجد داخلي", "تصاميم مرنة قابلة للتوسعة", "حلول تمويل معتمدة مع كافة البنوك"],
-    featuresEn: ["Gated access with 24/7 security", "Extensive walking & biking trails", "Community nursery and neighborhood mosque", "Flexible expandable layouts", "Pre-approved mortgage pathways with major banks"],
-    floorPlans: [
-      {
-        id: "ground",
-        nameAr: "مخطط التاون هاوس - الدور الأرضي",
-        nameEn: "Townhouse Plan - Ground Floor",
-        areaAr: "135 م²",
-        areaEn: "135 sqm",
-        spacesAr: ["مدخل خاص مع موقف سيارة مظلل", "صالة معيشة عائلية مفتوحة مع ارتداد خلفي وحديقة", "مطبخ متكامل بتشطيبات عصرية", "دورة مياه ضيوف ومستودع"],
-        spacesEn: ["Private Entry with Shaded Carport", "Open-concept Family Living with Backyard Garden", "Contemporary Fitted Kitchen", "Guest Powder Room and Storage Pantry"]
-      },
-      {
-        id: "upper",
-        nameAr: "مخطط التاون هاوس - الدور العلوي",
-        nameEn: "Townhouse Plan - Upper Floor",
-        areaAr: "125 م²",
-        areaEn: "125 sqm",
-        spacesAr: ["جناح ماستر مع بلكونة خاصة (5.8 × 4.2 م)", "غرفتا نوم للأطفال بحمام مشترك", "صالة توزيع عائلية علوية"],
-        spacesEn: ["Master Bedroom with Private Balcony (5.8 × 4.2 m)", "Two Children's Bedrooms with Shared Bathroom", "Upper Family Foyer"]
+        nameAr: "الدور العلوي والسطح - صالة الروف والسكاي تيراس",
+        nameEn: "Roof Level - Lounge & Sky Terrace",
+        areaAr: "حسب البروشور الرسمي",
+        areaEn: "Per Official Brochure",
+        spacesAr: [
+          "صالة روف مشرقة بأبواب زجاجية سحابة عريضة",
+          "حمام سطح متكامل بدش مطري وإضاءة تهوية طبيعية",
+          "تيراس سطح واسع جداً مبلط ومجهز بنقاط كهرباء وإضاءة خارجية"
+        ],
+        spacesEn: [
+          "Bright rooftop lounge with full-width sliding glass doors",
+          "Dedicated rooftop bathroom with rain shower & window",
+          "Expansive tiled Sky Terrace with exterior lighting & power outlets"
+        ]
       }
     ]
   }
